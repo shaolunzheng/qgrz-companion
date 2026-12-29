@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amssymb,mathtools,enumitem,tikz}
+\usepackage[margin=2.9cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Predicate Grzegorczyk logic is not a modal companion of intuitionistic predicate logic},pdfauthor={Shaolun Zheng}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\QInt}{\mathbf{QInt}}
+\newcommand{\QSfour}{\mathbf{QS4}}
+\newcommand{\QGrz}{\mathbf{QGrz}}
+\newcommand{\Grz}{\mathbf{Grz}}
+\newcommand{\Sfour}{\mathbf{S4}}
+\newcommand{\QLCCD}{\mathbf{QLC.CD}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathsf T}
+\newcommand{\grz}{\mathsf{grz}}
+\newcommand{\nn}{\neg\neg}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+
+\title[$\mathbf{QGrz}$ is not a modal companion of $\mathbf{QInt}$]{Predicate Grzegorczyk logic is not a modal\\ companion of intuitionistic predicate logic}
+\author{Shaolun Zheng}
+\date{29 December 2026}
+\thanks{\copyright\ 2026 Shaolun Zheng. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).}
+\subjclass[2020]{Primary 03B45; Secondary 03B20, 03B55}
+\keywords{Grzegorczyk logic, G\"odel translation, modal companion, Kripke bundle}
+
+\begin{document}
+
+\begin{abstract}
+The G\"odel translation embeds intuitionistic predicate logic $\QInt$ faithfully into the predicate version $\QSfour$ of the modal logic $\Sfour$. We show that the embedding into the predicate version $\QGrz$ of Grzegorczyk's logic is not faithful. The formula
+\[
+\neg\bigl(\neg\forall x\,(Px\to Qx)\wedge\neg\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)\bigr)
+\]
+is not provable in $\QInt$, but its translation is provable in $\QGrz$. So $\QGrz$ is not a modal companion of $\QInt$. We also give such a formula with a single unary predicate letter and two variables, which is optimal. No logic between $\QInt$ and $\QLCCD$ has a modal companion that contains $\QGrz$. Finally, both formulas are valid in all Kripke bundles with a Noetherian base.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task of solving an open problem from a given list, and asked for checks of its novelty and of the proof. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/qgrz-companion}.}}
+
+\section{Introduction}
+
+G\"odel~\cite{Goedel} proposed to read intuitionistic logic inside classical modal logic by means of a translation. We use the variant $\T$ that puts a box in front of atomic formulas, implications and universal quantifiers. A modal logic $M$ is called a \emph{modal companion} of a logic $L$ that extends intuitionistic logic if, for every formula~$\varphi$,
+\begin{equation}\label{eq:companion}
+L\vdash\varphi\quad\Longleftrightarrow\quad M\vdash\T(\varphi).
+\end{equation}
+In the propositional case $\Sfour$ is a modal companion of intuitionistic logic, by McKinsey and Tarski~\cite{McKinseyTarski}. So is the stronger logic $\Grz$ of Grzegorczyk~\cite{Grzegorczyk}, and by a theorem of Esakia~\cite{Esakia} it is the greatest one. It is obtained from $\Sfour$ by adding the axiom
+\begin{equation}\label{eq:grz}
+\Box(\Box(\varphi\to\Box\varphi)\to\varphi)\to\varphi .
+\end{equation}
+
+For predicate logic, Rasiowa and Sikorski~\cite{RasiowaSikorski} proved that $\QSfour$ is a modal companion of $\QInt$. Whether the predicate version $\QGrz$ of $\Grz$ is one, too, has been an open question. As $\QGrz$ contains $\QSfour$, only the implication from right to left in \eqref{eq:companion} is in doubt. Pankratyev~\cite{Pankratyev} claimed in 1989 that it is. But his proof uses a translation of Flagg and Friedman~\cite{FlaggFriedman} which is not faithful, as Inou\'e~\cite{Inoue} showed; see Bezhanishvili and Carai \cite[Remark~6.6]{BezhanishviliCarai}. The question is stated as open in \cite{BBI,BezhanishviliCaraiBE,BezhanishviliCarai}, and most recently by Rybakov~\cite{Rybakov}. We show that the answer is negative.
+
+\begin{theorem}\label{thm:main}
+Let $P$ and $Q$ be unary predicate letters, and let
+\begin{equation}\label{eq:theta}
+\Theta=\neg\Bigl(\neg\forall x\,(Px\to Qx)\;\wedge\;\neg\forall y\,\bigl(\forall x\,(Px\to Qx\vee Py)\to Py\bigr)\Bigr).
+\end{equation}
+Then $\QGrz\vdash\T(\Theta)$, but $\QInt\nvdash\Theta$. So $\QGrz$ is not a modal companion of $\QInt$.
+\end{theorem}
+
+One predicate letter is enough.
+
+\begin{theorem}\label{thm:one}
+Let $P$ be a unary predicate letter, let $\Gamma=\forall x\,(\nn Px\to Px)$, and let
+\begin{equation}\label{eq:theta1}
+\Theta_1=\Bigl(\forall y\,\bigl(\forall x\,(\nn Px\to Px\vee\nn Py)\to\nn Py\vee\Gamma\bigr)\to\Gamma\Bigr)\to\Gamma .
+\end{equation}
+Then $\QGrz\vdash\T(\Theta_1)$, but $\QInt\nvdash\Theta_1$.
+\end{theorem}
+
+The formulas $\Theta$ and $\Theta_1$ use two individual variables. This cannot be improved, because the translation into $\QGrz$ is faithful on formulas with one individual variable. This follows from three results: the one-variable fragment of $\QInt$ is the monadic logic $\mathbf{MIPC}$ (Bull~\cite{Bull}), the one-variable fragment of $\QGrz$ is the monadic logic $\mathbf{MGrz}$ (Bezhanishvili and Khan~\cite{BezhanishviliKhan}), and $\mathbf{MGrz}$ is a modal companion of $\mathbf{MIPC}$ (Esakia~\cite{EsakiaQuantifier}). A unary letter is needed as well, because without it all quantifiers are vacuous and we are in the propositional case.
+
+Let $\QLCCD$ be the extension of $\QInt$ by the axioms of linearity $(\varphi\to\psi)\vee(\psi\to\varphi)$ and of constant domains $\forall x\,(\varphi\vee\psi)\to\forall x\,\varphi\vee\psi$, where $x$ is not free in~$\psi$.
+
+\begin{corollary}\label{cor:between}
+Let $L$ be a logic with $\QInt\subseteq L\subseteq\QLCCD$, and let $M$ be a set of modal formulas that contains $\QGrz$. Then $M$ is not a modal companion of~$L$.
+\end{corollary}
+
+In particular, no extension of $\QGrz$ is a modal companion of $\QInt$. For one specific extension, considered by Naumov~\cite{Naumov}, this is \cite[Theorem~6.5]{BezhanishviliCarai}. Rybakov \cite{Rybakov} proved the corollary with the logic of all Noetherian Kripke frames in place of its proper sublogic $\QGrz$.
+
+Kripke bundles generalize Kripke frames. In a bundle an individual may turn into several individuals when we move to a world above it. Rybakov \cite[Theorem~8.6]{Rybakov} proved that $\QInt$ is not complete with respect to Kripke bundles with a Noetherian base. Our formulas give another proof.
+
+\begin{theorem}\label{thm:bundles}
+The formulas $\Theta$ and $\Theta_1$ are valid in every intuitionistic Kripke bundle whose base has no infinite strictly ascending chain of worlds.
+\end{theorem}
+
+Rybakov's formula for bundles contains a binary and three unary predicate letters, but neither $\vee$ nor~$\bot$. Ours contain only unary letters, but they use $\vee$ and~$\bot$.
+
+\subsection*{The idea}
+Let $A$ be the sentence ``some $x$ has $P$ but not~$Q$'', evaluated classically at each world of a Kripke model. Suppose that a world $w$ forces the two negations inside~$\Theta$. The first one says that from every world above $w$ we can go up to a world where $A$ is true. The second one implies that from every world above $w$ we can go up to a world where $A$ is false: at a world that forces $\forall x\,(Px\to Qx\vee Py)$ but not $Py$, every individual with $P$ has~$Q$. So in a model that refutes~$\Theta$, the sentence $A$ can be switched on and off for ever. Such models exist, but Grzegorczyk's axiom for $A$ forbids this behaviour.
+
+\subsection*{Relation to Rybakov's paper}
+Rybakov \cite[Theorem~4.2]{Rybakov} proved that $\QGrz$ is complete with respect to the class of those models in which every formula stabilizes: if $\varphi$ fails at a world~$w$, then it fails at some world $u$ above $w$ such that above $u$ it stays true once it is true. He pointed out that intuitionistic models need not have this property. In particular, \cite[Example~6.2]{Rybakov} is a model over $(\N,\le)$ with constant domain~$\N$ and two unary predicates that coincide exactly at the even stages. The countermodel to $\Theta$ in Section~\ref{sec:models} is of this kind. What we add is a formula that forces this behaviour.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Our formulas are built from predicate letters and individual variables, without function symbols, constants and equality. Intuitionistic formulas use $\bot,\wedge,\vee,\to,\forall,\exists$, and modal formulas also use~$\Box$. We write $\neg\varphi$ for $\varphi\to\bot$.
+
+We write $\QInt$ for intuitionistic predicate logic. The logic $\QSfour$ is given by the axioms of classical predicate logic, the axioms $\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$, $\Box\varphi\to\varphi$ and $\Box\varphi\to\Box\Box\varphi$, and the rules of modus ponens, generalization and necessitation. The Barcan formula $\forall x\,\Box\varphi\to\Box\forall x\,\varphi$ is not an axiom. We write $\grz(\varphi)$ for the formula \eqref{eq:grz}. The logic $\QGrz$ is $\QSfour$ with the axioms $\grz(\varphi)$ for all modal formulas~$\varphi$. The G\"odel translation is defined by
+\begin{gather*}
+\T(R(\bar x))=\Box R(\bar x),\qquad \T(\bot)=\bot,\\
+\T(\varphi\wedge\psi)=\T(\varphi)\wedge\T(\psi),\qquad
+\T(\varphi\vee\psi)=\T(\varphi)\vee\T(\psi),\qquad
+\T(\exists x\,\varphi)=\exists x\,\T(\varphi),\\
+\T(\varphi\to\psi)=\Box(\T(\varphi)\to\T(\psi)),\qquad
+\T(\forall x\,\varphi)=\Box\forall x\,\T(\varphi).
+\end{gather*}
+
+For a set $H$ of modal formulas we write $H\vdash\varphi$ if $\varphi$ can be derived from $H$ and theorems of $\QGrz$ by modus ponens. Then the deduction theorem holds. If all formulas in $H$ begin with $\Box$, then $H\vdash\varphi$ implies $H\vdash\Box\varphi$. If $x$ is not free in~$H$, then $H\vdash\varphi$ implies $H\vdash\forall x\,\varphi$. We use these facts without mention.
+
+A Kripke model with constant domain $D$ consists of a reflexive and transitive relation $\le$ on a set of worlds and, for every world, an interpretation of the predicate letters on $D$ such that atomic facts stay true when we move up. We say that $v$ is \emph{above} $w$ if $w\le v$, so every world is above itself. The forcing relation $\forces$ is defined as usual. In particular, $w\forces\varphi\to\psi$ if $v\forces\varphi$ implies $v\forces\psi$ for all $v\ge w$, and $w\forces\forall x\,\varphi$ if $w\forces\varphi(d)$ for all $d\in D$. All theorems of $\QInt$ are forced at all worlds of such models, and so is the axiom of constant domains. If $\le$ is linear, then the axiom of linearity is forced, too.
+
+\section{The derivations in \texorpdfstring{$\QGrz$}{QGrz}}\label{sec:derivations}
+
+The following lemma says that where $g$ fails, a formula $A$ cannot be switched on and off for ever.
+
+\begin{lemma}[Switching lemma]\label{lem:switching}
+Let $H$ be a finite set of modal formulas that begin with $\Box$, and let $A$ and $g$ be modal formulas. If $H,\Box(g\vee A)\vdash g$ and $H,\Box(g\vee\neg A)\vdash g$, then $H\vdash g$.
+\end{lemma}
+
+\begin{proof}
+Put $B=g\vee A$. We first show
+\begin{equation}\label{eq:step}
+H,\ \Box(B\to\Box B)\vdash B .
+\end{equation}
+Assume $A$ in this context. Then $B$ holds, hence $\Box B$ holds, and $g$ follows by the first assumption. So $A\to g$ is derivable, and hence $g\vee\neg A$ is. As all hypotheses begin with a box, $\Box(g\vee\neg A)$ is derivable as well. Now the second assumption gives $g$, and hence $B$.
+
+From \eqref{eq:step} we get $H\vdash\Box(\Box(B\to\Box B)\to B)$, and $\grz(B)$ gives $H\vdash B$. So $H\vdash\Box B$, and $H\vdash g$ by the first assumption.
+\end{proof}
+
+\begin{proposition}\label{prop:theta}
+$\QGrz\vdash\T(\Theta)$.
+\end{proposition}
+
+\begin{proof}
+Write $p(x)=\Box Px$ and $q(x)=\Box Qx$. Then $\T(\Theta)=\Box\neg(h_1\wedge h_2)$ with
+\begin{align*}
+h_1&=\Box\neg\,\Box\forall x\,\Box\bigl(p(x)\to q(x)\bigr),\\
+h_2&=\Box\neg\,\Box\forall y\,\Box\bigl(D(y)\to p(y)\bigr),\qquad D(y)=\Box\forall x\,\Box\bigl(p(x)\to q(x)\vee p(y)\bigr).
+\end{align*}
+We apply Lemma~\ref{lem:switching} to $H=\{h_1,h_2\}$, $g=\bot$ and the sentence $A=\exists x\,(p(x)\wedge\neg q(x))$. In this case $g\vee A$ and $g\vee\neg A$ are equivalent to $A$ and $\neg A$.
+
+First, $\neg A$ yields $p(x)\to q(x)$ for every $x$. So $\Box\neg A$ yields $\Box\forall x\,\Box(p(x)\to q(x))$, which contradicts~$h_1$.
+
+Second, assume $A$ and $D(y)$. By $A$ there is an $x$ with $p(x)$ and $\neg q(x)$. Now $D(y)$ gives $q(x)\vee p(y)$, and hence $p(y)$. So $\Box A$ yields $\Box\forall y\,\Box(D(y)\to p(y))$, which contradicts~$h_2$.
+
+By the lemma $h_1,h_2\vdash\bot$, and the claim follows.
+\end{proof}
+
+\begin{proposition}\label{prop:theta1}
+$\QGrz\vdash\T(\Theta_1)$.
+\end{proposition}
+
+\begin{proof}
+Write $p(x)=\Box Px$ and $m(x)=\T(\nn Px)=\Box\neg\Box\neg p(x)$. Then $\T(\Theta_1)=\Box(h\to g)$ with
+\begin{align*}
+g&=\T(\Gamma)=\Box\forall x\,\Box\bigl(m(x)\to p(x)\bigr),\\
+h&=\Box\Bigl(\Box\forall y\,\Box\bigl(D_1(y)\to m(y)\vee g\bigr)\to g\Bigr),\qquad D_1(y)=\Box\forall x\,\Box\bigl(m(x)\to p(x)\vee m(y)\bigr).
+\end{align*}
+We apply Lemma~\ref{lem:switching} to $H=\{h\}$, $g$ and the sentence $A_1=\exists x\,(m(x)\wedge\neg p(x))$.
+
+First, assume $g\vee A_1$ and $D_1(y)$. If $g$ holds, then so does $m(y)\vee g$. If $A_1$ holds, then there is an $x$ with $m(x)$ and $\neg p(x)$. Now $D_1(y)$ gives $p(x)\vee m(y)$, and hence $m(y)$. So $\Box(g\vee A_1)$ yields $\Box\forall y\,\Box(D_1(y)\to m(y)\vee g)$, and $h$ gives~$g$.
+
+Second, both $g$ and $\neg A_1$ yield $m(x)\to p(x)$ for every~$x$. So $\Box(g\vee\neg A_1)$ yields $\Box\forall x\,\Box(m(x)\to p(x))$, which is~$g$.
+
+By the lemma $h\vdash g$, and the claim follows.
+\end{proof}
+
+\begin{remark}\label{rem:instance}
+Both derivations use Grzegorczyk's axiom for one formula only, and this formula is a sentence. So Theorems~\ref{thm:main} and~\ref{thm:one} also hold for the logic $\QSfour$ with the axioms $\grz(\varphi)$ for all sentences~$\varphi$.
+\end{remark}
+
+\section{The countermodels}\label{sec:models}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm,>=stealth,every node/.style={font=\small}]
+\foreach \n in {0,...,6} \node[circle,draw,inner sep=1.6pt,minimum size=15pt] (s\n) at (\n,0) {$\n$};
+\foreach \n/\m in {0/1,1/2,2/3,3/4,4/5,5/6} \draw[->] (s\n)--(s\m);
+\draw[->,densely dotted] (s6)--(7,0);
+\foreach \k/\n in {0/0,1/2,2/4,3/6} {\node[circle,draw,fill=black!10,inner sep=1.6pt,minimum size=15pt] (t\k) at (\n,1.15) {$t_{\k}$}; \draw[->] (s\n)--(t\k);}
+\foreach \n/\l in {1/{+P0},2/{+Q0},3/{+P1},4/{+Q1},5/{+P2},6/{+Q2}} \node at (\n,-0.55) {$\l$};
+\foreach \n/\l in {1/{+\nn P0},2/{+P0},3/{+\nn P1},4/{+P1},5/{+\nn P2},6/{+P2}} \node at (\n,-0.95) {$\l$};
+\node[anchor=east] at (-0.35,-0.55) {chain:};
+\node[anchor=east] at (-0.35,-0.95) {comb:};
+\end{tikzpicture}
+\caption{The chain consists of the worlds $0,1,2,\dots$ only. The comb also has a maximal world $t_k$ above the worlds $0,\dots,2k$. Below each world are the facts that become true there. In $t_k$ all $Pj$ with $j\neq k$ are true.}\label{fig:models}
+\end{figure}
+
+\begin{proposition}\label{prop:chain}
+$\QLCCD\nvdash\Theta$. In particular $\QInt\nvdash\Theta$.
+\end{proposition}
+
+\begin{proof}
+Consider the frame $(\N,\le)$ with constant domain~$\N$. Let $Pk$ be true from stage $2k+1$ on, and let $Qk$ be true from stage $2k+2$ on; see Figure~\ref{fig:models}. The frame is linear with constant domain, so all theorems of $\QLCCD$ are forced at all stages.
+
+\emph{The formula $\forall x\,(Px\to Qx)$ is forced at no stage.} Let $v$ be a stage. At stage $2v+1\ge v$ the fact $Pv$ is true, but $Qv$ is not.
+
+\emph{The formula $\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)$ is forced at no stage.} Let $v$ be a stage. At stage $2v\ge v$ the fact $Pv$ is not true. We show that $\forall x\,(Px\to Qx\vee Pv)$ is forced at stage~$2v$. Let $Px$ be true at a stage $n\ge2v$, so $n\ge2x+1$. If $n>2v$, then $Pv$ is true at stage~$n$. If $n=2v$, then $n$ is even, so $n\ge2x+2$ and $Qx$ is true at stage~$n$.
+
+So every stage forces the two negations in \eqref{eq:theta}, and no stage forces~$\Theta$.
+\end{proof}
+
+\begin{proposition}\label{prop:comb}
+$\QInt\nvdash\Theta_1$.
+\end{proposition}
+
+\begin{proof}
+Extend the frame $(\N,\le)$ by maximal worlds $t_k$ for $k\in\N$, where $n\le t_k$ if and only if $n\le2k$. Again the domain is~$\N$. Let $Pk$ be true at the stages $n\ge2k+2$, and at the worlds $t_j$ with $j\ne k$; see Figure~\ref{fig:models}. If $Pk$ is true at stage $n$ and $n\le t_j$, then $2k+2\le n\le2j$, so $j\neq k$. Hence atomic facts stay true when we move up.
+
+At a maximal world $\nn Pk$ is equivalent to~$Pk$. So $\Gamma$ is forced at every~$t_j$. We claim that a stage $n$ forces $\nn Pk$ if and only if $n\ge2k+1$. If $n\le2k$, then $t_k$ lies above $n$ and forces $\neg Pk$. If $n\ge2k+1$, then no world above $n$ forces $\neg Pk$: every stage lies below stages where $Pk$ is true, and if $n\le t_j$, then $2k+1\le n\le2j$, so $j\ne k$ and $Pk$ is true at~$t_j$.
+
+So $\nn P$ and $P$ behave on the stages like $P$ and $Q$ in the previous proof. In particular $\Gamma$ is forced at no stage. Let
+\[
+\Phi=\forall y\,\bigl(\forall x\,(\nn Px\to Px\vee\nn Py)\to\nn Py\vee\Gamma\bigr),
+\]
+so that $\Theta_1=(\Phi\to\Gamma)\to\Gamma$. We show that $\Phi$ is forced at no stage~$v$. At stage $2v\ge v$ neither $\nn Pv$ nor $\Gamma$ is forced. But $\forall x\,(\nn Px\to Px\vee\nn Pv)$ is forced at stage $2v$. For the stages above $2v$ this is shown as in the previous proof, and in the worlds $t_j$ it is clear because there $\nn Px$ implies~$Px$.
+
+So $\Phi\to\Gamma$ is forced at stage~$0$: above it, $\Phi$ is forced at no stage, and $\Gamma$ is forced at every~$t_j$. As $\Gamma$ is not forced at stage~$0$, neither is~$\Theta_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:one} and of Corollary~\ref{cor:between}]
+The theorems follow from Propositions~\ref{prop:theta}, \ref{prop:theta1}, \ref{prop:chain} and~\ref{prop:comb}. For the corollary let $M\supseteq\QGrz$ and $L\subseteq\QLCCD$. Then $M\vdash\T(\Theta)$ and $L\nvdash\Theta$.
+\end{proof}
+
+\begin{remark}
+The proof of the corollary uses about $L$ only that $\Theta\notin L$. So the corollary holds for every set $L$ of formulas that are valid on the frame $(\N,\le)$ with constant domain~$\N$.
+\end{remark}
+
+\begin{remark}[Provability]
+Read $\Box\varphi$ as ``$\varphi$ is true and provable in Peano arithmetic $\PA$''. More precisely, replace predicate letters by arithmetical formulas and $\Box\varphi$ by the conjunction of $\varphi$ and its formalized provability in $\PA$, with numerals for the free variables. By L\"ob's theorem and the usual derivability conditions, all theorems of $\QGrz$ become theorems of $\PA$. So $\T(\Theta)$ and $\T(\Theta_1)$ do, whatever the arithmetical formulas are. Hence $\QInt$ is not complete for this provability reading. We do not know whether this has been observed before.
+\end{remark}
+
+\section{Kripke bundles}\label{sec:bundles}
+
+We follow \cite[Section~7]{Rybakov}. An \emph{intuitionistic Kripke bundle} consists of a reflexive and transitive relation $\le$ on a set $W$ of worlds (the \emph{base}), a nonempty domain $D_w$ for every world~$w$, and a relation $\rho_{uv}\subseteq D_u\times D_v$ for all $u\le v$. If $a\mathrel{\rho_{uv}}b$, then we call $b$ an \emph{inheritor} of $a$ in~$v$. Every individual of $u$ has at least one inheritor in every $v\ge u$, every individual is an inheritor of itself in its own world, and inheritors of inheritors are inheritors. A tuple $\bar b$ is an inheritor of a tuple $\bar a$ if $b_i$ is an inheritor of $a_i$ for all $i$, and $a_i=a_j$ implies $b_i=b_j$.
+
+In a model the predicate letters are interpreted in every world, such that an atomic formula that is true for a tuple is also true for all its inheritors. In the clauses for $\to$ and $\forall$ the parameters are replaced by inheritors: $u\forces(\varphi\to\psi)(\bar a)$ if $v\forces\varphi(\bar b)$ implies $v\forces\psi(\bar b)$ for all $v\ge u$ and all inheritors $\bar b$ of $\bar a$ in $v$, and $u\forces\forall x\,\varphi(x,\bar a)$ if $v\forces\varphi(d,\bar b)$ for all such $v$ and $\bar b$ and all $d\in D_v$. Kripke frames with expanding domains are the special case where each individual is its only inheritor.
+
+In \cite{Rybakov} the condition that $a_i=a_j$ implies $b_i=b_j$ is stated for the predicate letters, but not in the clauses for $\to$ and~$\forall$. We require it there as well, because otherwise $\QInt$ is not sound: its theorem $\exists y\,(Px\to Py)$ can fail for an individual with two inheritors. The proof below does not use the condition. So Theorem~\ref{thm:bundles} holds for both versions.
+
+We write $u<v$ if $u\le v$ and $u\neq v$. The base is \emph{Noetherian} if there is no infinite chain $w_0<w_1<w_2<\cdots$.
+
+\begin{lemma}\label{lem:chain}
+Let $\le$ be Noetherian, and let $C$ and $A$ be sets of worlds. Suppose that above every world in $C$ there are a world in $C\cap A$ and a world in $C\setminus A$. Then $C$ is empty.
+\end{lemma}
+
+\begin{proof}
+Otherwise there is a chain $w_0\le w_1\le w_2\le\cdots$ of worlds in $C$ that lie alternately in $A$ and outside~$A$. Successive worlds are different, so $w_0<w_1<w_2<\cdots$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bundles}]
+Suppose first that $\Theta$ is not forced at some world. Then a world $w$ above it forces both negations in~\eqref{eq:theta}. Let $C$ be the set of all worlds $v\ge w$, and let $A$ be the set of all worlds in which some individual satisfies $P$ but not~$Q$. Let $v\in C$. As $\forall x\,(Px\to Qx)$ is not forced at $v$, there is a world $u\ge v$ with an individual that satisfies $P$ but not~$Q$. So $u\in C\cap A$. As $\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)$ is not forced at $v$, there are a world $u\ge v$ and an individual $c\in D_u$ such that $u$ forces $\forall x\,(Px\to Qx\vee Pc)$ but not~$Pc$. Then every individual of $u$ that satisfies $P$ at $u$ also satisfies $Q$ at~$u$. So $u\in C\setminus A$. By Lemma~\ref{lem:chain} $C$ is empty, but $w\in C$, a contradiction.
+
+Now consider $\Theta_1=(\Phi\to\Gamma)\to\Gamma$ with $\Phi$ as in the proof of Proposition~\ref{prop:comb}. If it is not valid, then some world $w$ forces $\Phi\to\Gamma$, but not~$\Gamma$. Let $C$ be the set of all $v\ge w$ that do not force $\Gamma$, and let $A$ be the set of all worlds in which some individual satisfies $\nn P$ but not~$P$. Let $v\in C$. As $\Gamma$ is not forced at $v$, there are a world $u\ge v$ and an individual $d\in D_u$ that satisfies $\nn P$ but not $P$ at~$u$. Then $\Gamma$ is not forced at $u$ either, and $u\in C\cap A$. Moreover, $\Phi$ is not forced at $v$, because otherwise $\Gamma$ would be. So there are a world $u\ge v$ and an individual $c\in D_u$ such that $u$ forces $\forall x\,(\nn Px\to Px\vee\nn Pc)$, but neither $\nn Pc$ nor~$\Gamma$. Then every individual of $u$ that satisfies $\nn P$ at $u$ also satisfies $P$ at~$u$. So $u\in C\setminus A$. By Lemma~\ref{lem:chain} $C$ is empty, but $w\in C$, a contradiction.
+\end{proof}
+
+Together with Theorem~\ref{thm:one} this shows that $\QInt$ is not complete with respect to Kripke bundles with a Noetherian base, even for formulas with a single unary predicate letter and two individual variables.
+
+\section{What was verified by computer}\label{sec:checks}
+
+The following formal proofs and programs are available in the repository
+\begin{center}\url{https://github.com/shaolunzheng/qgrz-companion}.\end{center}
+
+\begin{itemize}
+\item \emph{Lean.} Theorems~\ref{thm:main}, \ref{thm:one} and~\ref{thm:bundles}, Corollary~\ref{cor:between}, Remark~\ref{rem:instance} and the incompleteness statement at the end of Section~\ref{sec:bundles} are formalized in Lean~4 without gaps. The logics are defined by Hilbert calculi. As a check of these definitions, the development also proves that $\T$ maps theorems of $\QInt$ to theorems of $\QSfour$, that $\QSfour$ proves neither $\T(\Theta)$ nor $\T(\Theta_1)$, that $\QGrz$ does not prove the translation of $P\vee\neg P$, and that $\QInt$ is sound for Kripke bundles.
+\item \emph{Coq.} Theorems~\ref{thm:main} and~\ref{thm:one} are also proved in Coq, without any axioms. This proof is independent of the first one. It uses named variables and the usual side conditions on substitution, while the Lean proof uses de Bruijn indices.
+\item \emph{Explicit proofs.} A Python program writes out derivations of $\T(\Theta)$ and $\T(\Theta_1)$ in the Hilbert calculus for $\QGrz$ and checks every line.
+\item \emph{Finite tests.} Another program evaluates $\Theta$ and $\Theta_1$ in random finite Kripke bundles whose base is a partial order. In accordance with Theorem~\ref{thm:bundles} they are never refuted.
+\end{itemize}
+
+The remark on provability was only checked by hand. No program can check that the formal definitions express the notions of the literature. They were compared with those in~\cite{Rybakov}, but a specialist should confirm this.
+
+\section{Open questions}
+
+\begin{question}
+Can one axiomatize the set $F$ of all intuitionistic formulas $\varphi$ with $\QGrz\vdash\T(\varphi)$ in a natural way? By Theorem~\ref{thm:main} it is larger than $\QInt$. It is contained in the logic of all Noetherian Kripke frames, and by \cite{Rybakov} it is smaller than this logic.
+\end{question}
+
+\begin{question}
+Is there a formula without disjunction that is not provable in $\QInt$ and whose translation is provable in $\QGrz$? The formulas in \cite{Rybakov} do not contain disjunctions, but their translations are not provable in $\QGrz$.
+\end{question}
+
+\begin{question}
+Does $\QInt$ have a greatest modal companion? By Corollary~\ref{cor:between} such a logic cannot contain $\QGrz$. For the fragment with one individual variable there is none \cite[Theorem~5.10]{BezhanishviliCarai}. Bezhanishvili and Carai \cite[Remark~6.6]{BezhanishviliCarai} mention another candidate for a modal companion, the extension of $\QSfour$ by the axioms $\Box\forall x\,\Diamond\Box\varphi\to\Diamond\forall x\,\varphi$. It is incomparable with $\QGrz$, and our results say nothing about it.
+\end{question}
+
+\begin{thebibliography}{99}
+
+\bibitem{BBI}
+G.~Bezhanishvili, K.~Brantley and J.~Ilin, \emph{Monadic intuitionistic and modal logics admitting provability interpretations}, J. Symb. Log. \textbf{88} (2023), no.~1, 427--467, \href{https://arxiv.org/abs/2103.11480}{arXiv:2103.11480}.
+
+\bibitem{BezhanishviliCaraiBE}
+G.~Bezhanishvili and L.~Carai, \emph{Failure of the Blok--Esakia theorem in the monadic setting}, Ann. Pure Appl. Logic \textbf{176} (2025), no.~4, 103527, \href{https://doi.org/10.1016/j.apal.2024.103527}{doi:10.1016/j.apal.2024.103527}.
+
+\bibitem{BezhanishviliCarai}
+G.~Bezhanishvili and L.~Carai, \emph{Failure of Esakia's theorem in the monadic setting}, preprint, version~3, 2026, \href{https://arxiv.org/abs/2409.05607}{arXiv:2409.05607}.
+
+\bibitem{BezhanishviliKhan}
+G.~Bezhanishvili and M.~Khan, \emph{The monadic Grzegorczyk logic}, Ann. Pure Appl. Logic \textbf{177} (2026), no.~10, 103793, \href{https://arxiv.org/abs/2412.10854}{arXiv:2412.10854}.
+
+\bibitem{Bull}
+R.~A. Bull, \emph{MIPC as the formalisation of an intuitionist concept of modality}, J. Symb. Log. \textbf{31} (1966), 609--616.
+
+\bibitem{Esakia}
+L.~Esakia, \emph{On the variety of Grzegorczyk algebras}, in: Studies in nonclassical logics and set theory, Nauka, Moscow, 1979, pp.~257--287 (Russian).
+
+\bibitem{EsakiaQuantifier}
+L.~Esakia, \emph{Provability logic with quantifier modalities}, in: Intensional logics and the logical structure of theories (Telavi, 1985), Metsniereba, Tbilisi, 1988, pp.~4--9 (Russian).
+
+\bibitem{FlaggFriedman}
+R.~C. Flagg and H.~Friedman, \emph{Epistemic and intuitionistic formal systems}, Ann. Pure Appl. Logic \textbf{32} (1986), no.~1, 53--60.
+
+\bibitem{Goedel}
+K.~G\"odel, \emph{Eine Interpretation des intuitionistischen Aussagenkalk\"uls}, Ergebnisse eines mathematischen Kolloquiums \textbf{4} (1933), 39--40.
+
+\bibitem{Grzegorczyk}
+A.~Grzegorczyk, \emph{Some relational systems and the associated topological spaces}, Fund. Math. \textbf{60} (1967), 223--231, \href{https://doi.org/10.4064/fm-60-3-223-231}{doi:10.4064/fm-60-3-223-231}.
+
+\bibitem{Inoue}
+T.~Inou\'e, \emph{Flagg and Friedman's translation is not faithful}, Z. Math. Logik Grundlag. Math. \textbf{38} (1992), no.~5--6, 551--554.
+
+\bibitem{McKinseyTarski}
+J.~C.~C. McKinsey and A.~Tarski, \emph{Some theorems about the sentential calculi of Lewis and Heyting}, J. Symb. Log. \textbf{13} (1948), 1--15.
+
+\bibitem{Naumov}
+P.~G. Naumov, \emph{Modal logics that are conservative over intuitionistic predicate calculus}, Vestnik Moskov. Univ. Ser. I Mat. Mekh. (1991), no.~6, 86--90 (Russian).
+
+\bibitem{Pankratyev}
+N.~A. Pankratyev, \emph{Predicate calculus and arithmetic with Grzegorczyk logic}, Vestnik Moskov. Univ. Ser. I Mat. Mekh. (1989), no.~5, 83--85 (Russian).
+
+\bibitem{RasiowaSikorski}
+H.~Rasiowa and R.~Sikorski, \emph{Algebraic treatment of the notion of satisfiability}, Fund. Math. \textbf{40} (1953), 62--95.
+
+\bibitem{Rybakov}
+M.~Rybakov, \emph{Incompleteness of intuitionistic predicate logic with respect to Kripke bundles over Noetherian frames}, preprint, 28 December 2026, \href{https://arxiv.org/abs/2612.45016}{arXiv:2612.45016}.
+
+\end{thebibliography}
+
+\end{document}

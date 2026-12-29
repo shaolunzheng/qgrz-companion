@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Predicate Grzegorczyk logic is not a modal companion of intuitionistic predicate logic"
+abstract: "Proofs found by Claude, an AI model made by Anthropic. Not peer reviewed."
+authors:
+  - family-names: Zheng
+    given-names: Shaolun
+date-released: "2026-12-29"
+version: "0.1.0"
+url: "https://github.com/shaolunzheng/qgrz-companion"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - intuitionistic predicate logic
+  - modal logic
+  - Grzegorczyk logic
+  - Gödel translation

@@ -1,0 +1,11 @@
+name = "QGrzCompanion"
+version = "0.1.0"
+description = "The predicate Grzegorczyk logic QGrz is not a modal companion of intuitionistic predicate logic"
+keywords = ["math", "logic", "modal logic", "intuitionistic logic"]
+defaultTargets = ["QGrzCompanion"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "QGrzCompanion"

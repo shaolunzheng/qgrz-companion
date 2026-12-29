@@ -1,0 +1,18 @@
+# Lean
+.lake/
+# Coq
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.lia.cache
+# LaTeX
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+# Python
+__pycache__/
