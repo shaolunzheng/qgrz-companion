@@ -5,7 +5,7 @@
 \usepackage{amssymb,mathtools,enumitem,tikz}
 \usepackage[margin=2.9cm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Predicate Grzegorczyk logic is not a modal companion of intuitionistic predicate logic},pdfauthor={Shaolun Zheng}}
+\hypersetup{pdftitle={Modal companions of intuitionistic predicate logic},pdfauthor={Shaolun Zheng}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
@@ -23,6 +23,11 @@
 \newcommand{\Grz}{\mathbf{Grz}}
 \newcommand{\Sfour}{\mathbf{S4}}
 \newcommand{\QLCCD}{\mathbf{QLC.CD}}
+\newcommand{\QSfourone}{\mathbf{QS4.1}}
+\newcommand{\QLKur}{\mathbf{QLKur}}
+\newcommand{\QIntCD}{\mathbf{QInt.CD}}
+\newcommand{\MIPC}{\mathbf{MIPC}}
+\newcommand{\MGrz}{\mathbf{MGrz}}
 \newcommand{\PA}{\mathsf{PA}}
 \newcommand{\N}{\mathbb N}
 \newcommand{\T}{\mathsf T}
@@ -31,9 +36,9 @@
 \newcommand{\forces}{\Vdash}
 \newcommand{\nforces}{\nVdash}
 
-\title[$\mathbf{QGrz}$ is not a modal companion of $\mathbf{QInt}$]{Predicate Grzegorczyk logic is not a modal\\ companion of intuitionistic predicate logic}
+\title{Modal companions of intuitionistic predicate logic}
 \author{Shaolun Zheng}
-\date{29 December 2026}
+\date{30 December 2026}
 \thanks{\copyright\ 2026 Shaolun Zheng. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).}
 \subjclass[2020]{Primary 03B45; Secondary 03B20, 03B55}
 \keywords{Grzegorczyk logic, G\"odel translation, modal companion, Kripke bundle}
@@ -41,17 +46,17 @@
 \begin{document}
 
 \begin{abstract}
-The G\"odel translation embeds intuitionistic predicate logic $\QInt$ faithfully into the predicate version $\QSfour$ of the modal logic $\Sfour$. We show that the embedding into the predicate version $\QGrz$ of Grzegorczyk's logic is not faithful. The formula
+The G\"odel translation embeds intuitionistic predicate logic $\QInt$ faithfully into the predicate version $\QSfour$ of the modal logic $\Sfour$. In other words, $\QSfour$ is a modal companion of $\QInt$. We show that the predicate version $\QGrz$ of Grzegorczyk's logic is not a modal companion of $\QInt$, because it proves the translation of
 \[
-\neg\bigl(\neg\forall x\,(Px\to Qx)\wedge\neg\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)\bigr)
+\neg\bigl(\neg\forall x\,(Px\to Qx)\wedge\neg\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)\bigr),
 \]
-is not provable in $\QInt$, but its translation is provable in $\QGrz$. So $\QGrz$ is not a modal companion of $\QInt$. We also give such a formula with a single unary predicate letter and two variables, which is optimal. No logic between $\QInt$ and $\QLCCD$ has a modal companion that contains $\QGrz$. Finally, both formulas are valid in all Kripke bundles with a Noetherian base.
+which is not provable in $\QInt$. In fact, $\Sfour$ is the only propositional modal logic whose predicate version is a modal companion of $\QInt$. On the other hand, $\QSfour$ has proper extensions that are modal companions of $\QInt$: one of them is the logic $\QLKur$ with the additional axiom $\Box\forall x\,\Diamond\Box\varphi\to\Diamond\forall x\,\varphi$, and it is the first member of an infinite ascending chain. For formulas with one variable we show that there are infinitely many maximal modal companions, and that the monadic Grzegorczyk logic is not one of them. This answers three questions from the literature, and a fourth one in part. The proofs are formalized in Lean, except for two known facts about the logics of formulas with one variable.
 \end{abstract}
 
 \maketitle
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
-\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task of solving an open problem from a given list, and asked for checks of its novelty and of the proof. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/qgrz-companion}.}}
+\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task of solving an open problem from a given list, asked for checks of its novelty and of the proof, and then asked for stronger versions and for related open questions. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/qgrz-companion}.}}
 
 \section{Introduction}
 
@@ -84,15 +89,15 @@ Let $P$ be a unary predicate letter, let $\Gamma=\forall x\,(\nn Px\to Px)$, and
 Then $\QGrz\vdash\T(\Theta_1)$, but $\QInt\nvdash\Theta_1$.
 \end{theorem}
 
-The formulas $\Theta$ and $\Theta_1$ use two individual variables. This cannot be improved, because the translation into $\QGrz$ is faithful on formulas with one individual variable. This follows from three results: the one-variable fragment of $\QInt$ is the monadic logic $\mathbf{MIPC}$ (Bull~\cite{Bull}), the one-variable fragment of $\QGrz$ is the monadic logic $\mathbf{MGrz}$ (Bezhanishvili and Khan~\cite{BezhanishviliKhan}), and $\mathbf{MGrz}$ is a modal companion of $\mathbf{MIPC}$ (Esakia~\cite{EsakiaQuantifier}). A unary letter is needed as well, because without it all quantifiers are vacuous and we are in the propositional case.
+The formulas $\Theta$ and $\Theta_1$ use two individual variables. This cannot be improved, because the translation into $\QGrz$ is faithful on formulas with one individual variable. This follows from three results: the one-variable fragment of $\QInt$ is the monadic logic $\MIPC$ (Bull~\cite{Bull}), the one-variable fragment of $\QGrz$ is the monadic logic $\MGrz$ (Bezhanishvili and Khan~\cite{BezhanishviliKhan}), and $\MGrz$ is a modal companion of $\MIPC$ (Esakia~\cite{EsakiaQuantifier}). A unary letter is needed as well, because without it all quantifiers are vacuous and we are in the propositional case.
 
 Let $\QLCCD$ be the extension of $\QInt$ by the axioms of linearity $(\varphi\to\psi)\vee(\psi\to\varphi)$ and of constant domains $\forall x\,(\varphi\vee\psi)\to\forall x\,\varphi\vee\psi$, where $x$ is not free in~$\psi$.
 
 \begin{corollary}\label{cor:between}
-Let $L$ be a logic with $\QInt\subseteq L\subseteq\QLCCD$, and let $M$ be a set of modal formulas that contains $\QGrz$. Then $M$ is not a modal companion of~$L$.
+Let $L$ be a logic with $\QInt\subseteq L\subseteq\QLCCD$, and let $M$ be a set of modal formulas that contains $\QSfourone$. Then $M$ is not a modal companion of~$L$.
 \end{corollary}
 
-In particular, no extension of $\QGrz$ is a modal companion of $\QInt$. For one specific extension, considered by Naumov~\cite{Naumov}, this is \cite[Theorem~6.5]{BezhanishviliCarai}. Rybakov \cite{Rybakov} proved the corollary with the logic of all Noetherian Kripke frames in place of its proper sublogic $\QGrz$.
+Here $\QSfourone$ is $\QSfour$ with McKinsey's axiom $\Box\Diamond\varphi\to\Diamond\Box\varphi$. It is a well-known sublogic of $\QGrz$. So no extension of $\QGrz$ is a modal companion of $\QInt$. For one specific extension, considered by Naumov~\cite{Naumov}, this is \cite[Theorem~6.5]{BezhanishviliCarai}. Rybakov \cite{Rybakov} proved the corollary with the logic of all Noetherian Kripke frames in place of its proper sublogic $\QSfourone$.
 
 Kripke bundles generalize Kripke frames. In a bundle an individual may turn into several individuals when we move to a world above it. Rybakov \cite[Theorem~8.6]{Rybakov} proved that $\QInt$ is not complete with respect to Kripke bundles with a Noetherian base. Our formulas give another proof.
 
@@ -102,8 +107,45 @@ The formulas $\Theta$ and $\Theta_1$ are valid in every intuitionistic Kripke bu
 
 Rybakov's formula for bundles contains a binary and three unary predicate letters, but neither $\vee$ nor~$\bot$. Ours contain only unary letters, but they use $\vee$ and~$\bot$.
 
+\subsection*{Which logics are modal companions?}
+Let $\Lambda$ be a set of propositional modal formulas. We write $\mathbf Q\Lambda$ for the extension of $\QSfour$ by all substitution instances of formulas in~$\Lambda$. In the propositional case the modal companions of intuitionistic logic are the logics between $\Sfour$ and $\Grz$. The predicate case is very different.
+
+\begin{theorem}\label{thm:only}
+The logic $\mathbf Q\Lambda$ is a modal companion of $\QInt$ if and only if all formulas in $\Lambda$ are theorems of~$\Sfour$.
+\end{theorem}
+
+So $\Sfour$ is the only propositional logic whose predicate version is a modal companion of $\QInt$. But there are modal companions that are stronger than~$\QSfour$. Let $\QLKur$ be $\QSfour$ with the axioms
+\begin{equation}\label{eq:lkur}
+\Box\forall x\,\Diamond\Box\varphi\to\Diamond\forall x\,\varphi
+\end{equation}
+for all modal formulas~$\varphi$. Bezhanishvili and Carai \cite[Remark~6.6]{BezhanishviliCarai} introduced this logic, showed that it is incomparable with $\QGrz$, and left open whether it is a modal companion of $\QInt$.
+
+\begin{theorem}\label{thm:lkur}
+$\QLKur$ is a modal companion of $\QInt$, and it is a proper extension of~$\QSfour$.
+\end{theorem}
+
+We do not know of an earlier proof that some proper extension of $\QSfour$ is a modal companion of $\QInt$. The logic $\QLKur$ is not maximal with this property. For $n\ge1$ let $\QLKur_n$ be $\QSfour$ with the axioms
+\begin{equation}\label{eq:lkurn}
+\Box\forall x_1\dots\forall x_n\,\Diamond\Box\varphi\to\Diamond\forall x_1\dots\forall x_n\,\varphi .
+\end{equation}
+So $\QLKur_1=\QLKur$. Some of the quantifiers may be vacuous, so $\QLKur_n\subseteq\QLKur_{n+1}$.
+
+\begin{theorem}\label{thm:chain}
+The logics $\QLKur_n$ and their union are modal companions of $\QInt$, and $\QLKur_n\ne\QLKur_{n+1}$ for all $n\ge1$.
+\end{theorem}
+
+The last two results are about formulas with one individual variable, that is, about the logics $\MIPC$ and $\MGrz$. Every modal companion of $\MIPC$ is contained in a maximal one, and there is no greatest one \cite{BezhanishviliCarai}. Bezhanishvili and Carai \cite[Remark~5.11]{BezhanishviliCarai} asked how many maximal ones there are, and whether $\MGrz$ is one of them. We answer the second question, and the first one in part.
+
+\begin{theorem}\label{thm:monadic}
+$\MGrz$ is not a maximal modal companion of~$\MIPC$.
+\end{theorem}
+
+\begin{theorem}\label{thm:many}
+There are infinitely many maximal modal companions of~$\MIPC$.
+\end{theorem}
+
 \subsection*{The idea}
-Let $A$ be the sentence ``some $x$ has $P$ but not~$Q$'', evaluated classically at each world of a Kripke model. Suppose that a world $w$ forces the two negations inside~$\Theta$. The first one says that from every world above $w$ we can go up to a world where $A$ is true. The second one implies that from every world above $w$ we can go up to a world where $A$ is false: at a world that forces $\forall x\,(Px\to Qx\vee Py)$ but not $Py$, every individual with $P$ has~$Q$. So in a model that refutes~$\Theta$, the sentence $A$ can be switched on and off for ever. Such models exist, but Grzegorczyk's axiom for $A$ forbids this behaviour.
+Let $A$ be the sentence ``some $x$ has $P$ but not~$Q$'', evaluated classically at each world of a Kripke model. Suppose that a world $w$ forces the two negations inside~$\Theta$. The first one says that from every world above $w$ we can go up to a world where $A$ is true. The second one implies that from every world above $w$ we can go up to a world where $A$ is false: at a world that forces $\forall x\,(Px\to Qx\vee Py)$ but not $Py$, every individual with $P$ has~$Q$. So in a model that refutes~$\Theta$, the sentence $A$ can be switched on and off for ever. Such models exist, but Grzegorczyk's axiom for $A$ forbids this behaviour, and so does McKinsey's axiom. With more letters we can force much more complicated behaviour in this way. This leads to Theorem~\ref{thm:only}.
 
 \subsection*{Relation to Rybakov's paper}
 Rybakov \cite[Theorem~4.2]{Rybakov} proved that $\QGrz$ is complete with respect to the class of those models in which every formula stabilizes: if $\varphi$ fails at a world~$w$, then it fails at some world $u$ above $w$ such that above $u$ it stays true once it is true. He pointed out that intuitionistic models need not have this property. In particular, \cite[Example~6.2]{Rybakov} is a model over $(\N,\le)$ with constant domain~$\N$ and two unary predicates that coincide exactly at the even stages. The countermodel to $\Theta$ in Section~\ref{sec:models} is of this kind. What we add is a formula that forces this behaviour.
@@ -186,6 +228,10 @@ By the lemma $h\vdash g$, and the claim follows.
 Both derivations use Grzegorczyk's axiom for one formula only, and this formula is a sentence. So Theorems~\ref{thm:main} and~\ref{thm:one} also hold for the logic $\QSfour$ with the axioms $\grz(\varphi)$ for all sentences~$\varphi$.
 \end{remark}
 
+\begin{remark}\label{rem:mckinsey}
+$\QSfourone\vdash\T(\Theta)$. Indeed, the proof of Proposition~\ref{prop:theta} shows that $h_1$ yields $\neg\Box\neg A$ and that $h_2$ yields $\neg\Box A$. As $h_1$ and $h_2$ begin with a box, they yield $\Box\Diamond A$ and $\Box\neg\Box A$, and hence $\neg\Diamond\Box A$. This contradicts McKinsey's axiom for~$A$. In contrast, $\QSfourone$ does not prove $\T(\Theta_1)$, because the comb in Section~\ref{sec:models} validates McKinsey's axiom.
+\end{remark}
+
 \section{The countermodels}\label{sec:models}
 
 \begin{figure}[ht]
@@ -236,7 +282,7 @@ So $\Phi\to\Gamma$ is forced at stage~$0$: above it, $\Phi$ is forced at no stag
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:one} and of Corollary~\ref{cor:between}]
-The theorems follow from Propositions~\ref{prop:theta}, \ref{prop:theta1}, \ref{prop:chain} and~\ref{prop:comb}. For the corollary let $M\supseteq\QGrz$ and $L\subseteq\QLCCD$. Then $M\vdash\T(\Theta)$ and $L\nvdash\Theta$.
+The theorems follow from Propositions~\ref{prop:theta}, \ref{prop:theta1}, \ref{prop:chain} and~\ref{prop:comb}. For the corollary let $M\supseteq\QSfourone$ and $L\subseteq\QLCCD$. Then $M\vdash\T(\Theta)$ by Remark~\ref{rem:mckinsey}, and $L\nvdash\Theta$.
 \end{proof}
 
 \begin{remark}
@@ -273,19 +319,182 @@ Now consider $\Theta_1=(\Phi\to\Gamma)\to\Gamma$ with $\Phi$ as in the proof of 
 
 Together with Theorem~\ref{thm:one} this shows that $\QInt$ is not complete with respect to Kripke bundles with a Noetherian base, even for formulas with a single unary predicate letter and two individual variables.
 
+\section{Propositional modal logics}\label{sec:only}
+
+In this section we prove Theorem~\ref{thm:only}. We use Kripke models of $\QSfour$. They consist of a reflexive and transitive relation $\le$ on a set of worlds, nonempty domains with $D_w\subseteq D_v$ for $w\le v$, and arbitrary interpretations of the predicate letters. The formula $\Box\varphi$ is true at $w$ if $\varphi$ is true at all $v\ge w$. It is well known that $\QSfour$ is complete for these models; see \cite{GSS}. If we make $R(\bar a)$ true at $w$ whenever $\Box R(\bar a)$ is, then we get an intuitionistic model on the same worlds, and $\T(\varphi)$ is true at $w$ if and only if $w\forces\varphi$ in this model.
+
+\subsection*{Trees of clusters}
+Let $\mathcal T$ be a finite tree with root~$o$, and let $m_t\in\N$ for every node~$t$. Let $F$ be the set of all pairs $(t,j)$ with $j\le m_t$, and let $(t,i)\le(t',j)$ if $t\le t'$. The points $(t,0),\dots,(t,m_t)$ form the \emph{cluster} of~$t$. It is well known that every propositional formula that is not provable in $\Sfour$ fails at some point of such a frame~$F$, under some valuation.
+
+We assign to $F$ an intuitionistic sentence $\Theta_F$. For every node $t$ it uses a propositional letter $r_t$ and unary letters $q_t$ and $p_{t,0},\dots,p_{t,m_t}$. We write $g_t$ for the disjunction of all $r_{t'}$ for children $t'$ of $t$, and $p_{t,<j}(x)$ for $p_{t,0}(x)\vee\dots\vee p_{t,j-1}(x)$. An empty disjunction is~$\bot$. Let
+\[
+E_{t,j}=\forall y\,\Bigl(p_{t,j}(y)\wedge\forall x\,\bigl(p_{t,<j}(x)\to q_t(x)\vee p_{t,<j}(y)\bigr)\to q_t(y)\vee p_{t,<j}(y)\vee g_t\Bigr).
+\]
+Let $H_F$ be the conjunction of the following formulas, for all nodes $t$, all $j\le m_t$, and all different children $t',t''$ of~$t$:
+\[
+\text{(a)}\ \neg(r_{t'}\wedge r_{t''}),\qquad
+\text{(b)}\ r_t\wedge(r_{t'}\to g_{t'})\to g_t,\qquad
+\text{(c)}\ r_t\wedge E_{t,j}\to g_t .
+\]
+Finally let $\Theta_F=H_F\to(r_o\to g_o)$. For a root cluster with two points and no other node, this is a variant of~$\Theta$.
+
+\begin{lemma}\label{lem:map}
+In a Kripke model of $\QSfour$ let $w$ be a world with $w\forces H_F$ and $w\forces r_o$, but $w\nforces g_o$. Then there is a map $f$ from the worlds above $w$ to $F$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item If $v\le u$, then $f(v)\le f(u)$. If $f(v)\le y$, then $f(u)=y$ for some $u\ge v$.
+\item For every $y\in F$ there is a modal sentence that is true at a world $v\ge w$ if and only if $f(v)=y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $v\ge w$. Start at the root, and go to a child $t'$ with $v\forces r_{t'}$ as long as there is one. By (a) there is never a choice. We reach a node $t$ with $v\forces r_t$ and $v\nforces g_t$. We say that $x\in D_v$ \emph{indicates} $j$ at $v$ if $v\forces p_{t,j}(x)$, but $v\nforces q_t(x)$. Let $j$ be the least number that is indicated by some $x$, or $0$ if there is none, and put $f(v)=(t,j)$. This can be expressed by a sentence. If $u\ge v$, then the way for $u$ passes through~$t$, so $f(v)\le f(u)$.
+
+Now let $f(v)=(t,i)$. We reach all points of the cluster of~$t$: as $v\nforces g_t$, (c) gives $v\nforces E_{t,j}$. So there are $u\ge v$ and $y\in D_u$ such that $u$ forces $p_{t,j}(y)$ and $\forall x\,(p_{t,<j}(x)\to q_t(x)\vee p_{t,<j}(y))$, but none of $q_t(y)$, $p_{t,<j}(y)$ and~$g_t$. Then $y$ indicates $j$ at $u$. If some $x$ indicated a number below $j$ at $u$, then $u\forces q_t(x)\vee p_{t,<j}(y)$, which is not the case. So $f(u)=(t,j)$. We also reach every child $t'$ of $t$: by (b) we have $v\nforces r_{t'}\to g_{t'}$, so there is a $u\ge v$ with $u\forces r_{t'}$ and $u\nforces g_{t'}$, and $f(u)$ lies in the cluster of~$t'$. The second part of (i) follows by going up step by step.
+\end{proof}
+
+\begin{lemma}\label{lem:treemodel}
+$\QInt\nvdash\Theta_F$. This also holds for the logic $\QIntCD$ of constant domains.
+\end{lemma}
+
+\begin{proof}
+We replace every cluster by a copy of $(\N,\le)$. The worlds are the pairs $(t,n)$ with $n\in\N$. Let $(t,n)\le(t',n')$ if $t<t'$, or $t=t'$ and $n\le n'$. The domain is~$\N$. At the worlds of $t$ let $r_t$ be true, let $q_t(k)$ be true from stage $k+1$ on, and let $p_{t,j}(k)$ be true from stage $k+1$ on, and also at stage~$k$ if $k\equiv j$ modulo $m_t+1$. At all worlds of nodes above $t$ all atomic formulas with letters of $t$ are true, and at all other worlds they are false.
+
+At $(t,n)$ only the individual $n$ indicates a number, namely the residue of~$n$. The formula $g_t$ is true exactly at the worlds of nodes strictly above~$t$. So (a) and (b) are forced everywhere. For (c) it is enough that $E_{t,j}$ is forced at no $(t,n)$. Choose $k\ge n$ with $k\equiv j$. At $(t,k)$ take $y=k$. Then $p_{t,j}(k)$ is true, but $q_t(k)$, $p_{t,<j}(k)$ and $g_t$ are not. Let $p_{t,<j}(x)$ be true at a stage $l\ge k$ of~$t$, but not $q_t(x)$. Then $x=l$ and $l\not\equiv j$. So $l>k$, and $p_{t,<j}(k)$ is true at stage~$l$, because $j>0$ in this case. Hence $\forall x\,(p_{t,<j}(x)\to q_t(x)\vee p_{t,<j}(k))$ is forced at $(t,k)$.
+
+So $(o,0)$ forces $H_F$ and $r_o$, but not~$g_o$.
+\end{proof}
+
+\begin{proposition}\label{prop:separate}
+Let $\lambda$ be a propositional formula that is not provable in $\Sfour$. Then there is a sentence $\Theta_F$ such that $\QIntCD\nvdash\Theta_F$, but $\mathbf Q\{\lambda\}\vdash\T(\Theta_F)$.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda$ fail at the point $z$ of a tree of clusters $F$ under some valuation. For a letter $a$ of $\lambda$ let $\sigma(a)$ be the disjunction of the sentences from Lemma~\ref{lem:map}\,(ii) for all $y\in F$ at which $a$ is true. We show that $\Box\sigma(\lambda)\to\T(\Theta_F)$ is true in all Kripke models of $\QSfour$. If $\T(\Theta_F)$ is false at a world, then there is a world $w$ above it as in Lemma~\ref{lem:map}. By part (i) of the lemma and induction, a subformula $\mu$ of $\lambda$ is true at $f(v)$ if and only if $\sigma(\mu)$ is true at~$v$, for all $v\ge w$. We can choose $v$ with $f(v)=z$, because $f(w)$ lies in the root cluster. So $\sigma(\lambda)$ is false at~$v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:only}]
+If $\Sfour$ proves all formulas in $\Lambda$, then $\mathbf Q\Lambda=\QSfour$. If it does not prove $\lambda\in\Lambda$, then $\mathbf Q\Lambda$ proves the translation of a formula that is not provable in $\QInt$, by Proposition~\ref{prop:separate}.
+\end{proof}
+
+\begin{corollary}\label{cor:part}
+Let $L$ be a logic with $\QInt\subseteq L\subseteq\QIntCD$, and let $M\supseteq\QSfour$ be a modal predicate logic that is closed under substitution. If $M$ is a modal companion of $L$, then the propositional formulas in $M$ are exactly the theorems of~$\Sfour$.
+\end{corollary}
+
+\section{Extensions of \texorpdfstring{$\QSfour$}{QS4} that are modal companions}\label{sec:lkur}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lkur}]
+As $\QLKur$ contains $\QSfour$, it proves the translations of all theorems of $\QInt$. For the other direction we use the canonical model of $\QInt$. Let $U$ be an uncountable set. The worlds are the pairs $(D,\Gamma)$ with the following properties. $D$ is a nonempty countable subset of $U$. $\Gamma$ is a consistent and deductively closed set of intuitionistic sentences with parameters from~$D$. If $\varphi\vee\psi\in\Gamma$, then $\varphi\in\Gamma$ or $\psi\in\Gamma$. If $\exists x\,\varphi(x)\in\Gamma$, then $\varphi(d)\in\Gamma$ for some $d\in D$. The order is inclusion of both components, and the atomic sentences in $\Gamma$ are true at $(D,\Gamma)$. By the usual completeness proof, a sentence is forced at $(D,\Gamma)$ if and only if it belongs to~$\Gamma$, and only theorems of $\QInt$ are forced at all worlds. We need that $U\setminus D$ is infinite, so that there are always new individuals.
+
+The union of an ascending chain $w_0\le w_1\le w_2\le\cdots$ of worlds is again a world. This is clear from the definition.
+
+We regard this model as a Kripke model of $\QSfour$ and show that the axioms \eqref{eq:lkur} are true at all worlds. Let $\Box\forall x\,\Diamond\Box\varphi$ be true at~$w$, where $\varphi$ may contain parameters. We build a chain $w=w_0\le w_1\le w_2\le\cdots$ and choose an individual $d_n$ of $w_n$ in each step. By assumption there is a world $w_{n+1}\ge w_n$ at which $\Box\varphi(d_n)$ is true. As all domains are countable, we can choose the $d_n$ in such a way that every individual of every $w_n$ is chosen at some step. Let $w_\omega$ be the union of the chain. Every individual $d$ of $w_\omega$ is some $d_n$. So $\Box\varphi(d)$ is true at $w_{n+1}$, and $\varphi(d)$ is true at~$w_\omega$. Hence $\forall x\,\varphi$ is true at $w_\omega$, and $\Diamond\forall x\,\varphi$ is true at~$w$.
+
+So all theorems of $\QLKur$ are true in this model. If $\QLKur\vdash\T(\varphi)$, then $\varphi$ is forced at all worlds, and $\QInt\vdash\varphi$.
+
+It remains to show that $\QSfour$ does not prove all axioms \eqref{eq:lkur}. Consider $(\N,\le)$ with constant domain $\N$, and let $Pk$ be true from stage $k+1$ on. Then $\Box\forall x\,\Diamond\Box Px$ is true everywhere, but $\forall x\,Px$ is true nowhere.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+The axioms \eqref{eq:lkurn} are true in the canonical model for all~$n$. This is shown as for $\QLKur$, with $n$-tuples of individuals in place of individuals. So the union of the logics $\QLKur_n$ is a modal companion of $\QInt$, and so is each of them.
+
+Let $n\ge1$. We describe a Kripke model of $\QLKur_n$ that is not a model of $\QLKur_{n+1}$. Let $U$ be an uncountable set. The worlds are the pairs $w=(D_w,Q_w)$ such that $D_w\subseteq U$ is countable and not empty, and $Q_w$ is a proper subset of $D_w^{n+1}$. The order is inclusion of both components. At $w$ the letter $P$ with $n+1$ places is interpreted by~$Q_w$, and other letters are false.
+
+Consider the axiom \eqref{eq:lkurn} with $n+1$ quantifiers for $\varphi=Px_1\dots x_{n+1}$. Given a world $w$ and a tuple in $D_w^{n+1}$, we add this tuple to $Q_w$ and a new individual to~$D_w$. This gives a world above~$w$. So $\Box\forall x_1\dots\forall x_{n+1}\,\Diamond\Box\varphi$ is true everywhere. But $\forall x_1\dots\forall x_{n+1}\,\varphi$ is true nowhere.
+
+It remains to show that the axioms \eqref{eq:lkurn} with $n$ quantifiers are true. Let $\Box\forall x_1\dots\forall x_n\,\Diamond\Box\varphi$ be true at~$w$, where $\varphi$ may contain parameters from~$D_w$. Choose a tuple $m=(p_0,\dots,p_n)$ of different elements of $U\setminus D_w$. We call a world $v\ge w$ \emph{good} if $m\in D_v^{n+1}\setminus Q_v$. Obviously there is a good world. We claim: \emph{if $v$ is good and $a\in D_v^n$, then there is a good world $u\ge v$ at which $\Box\varphi(a)$ is true}. The union of an ascending chain of good worlds is a good world, because it does not contain the tuple~$m$. So with this claim we can finish the proof as for $\QLKur$.
+
+To prove the claim, choose an element $p$ of $m$ that does not occur in~$a$, and a tuple $t\in D_w^{n+1}\setminus Q_w$. We remove $p$ from $D_v$, and we remove $t$ and all tuples with $p$ from~$Q_v$. As $p\notin D_w$, the result is a world~$v'$ with $w\le v'\le v$, and $a\in D_{v'}^n$. So there is a world $u'\ge v'$ at which $\Box\varphi(a)$ is true. We may assume that $p\notin D_{u'}$. Otherwise we exchange $p$ and some element of $U\setminus D_{u'}$. This exchange is an automorphism of the model, and it fixes $v'$, $a$ and the parameters of~$\varphi$. Now let $u=(D_{u'}\cup D_v,\,Q_{u'}\cup Q_v)$. The tuple $m$ does not belong to $Q_{u'}$, because $p\notin D_{u'}$, and it does not belong to $Q_v$, because $v$ is good. So $u$ is a good world. It lies above $v$ and above~$u'$, so $\Box\varphi(a)$ is true at~$u$.
+\end{proof}
+
+\section{Formulas with one variable}\label{sec:monadic}
+
+Formulas with one individual variable, and with unary letters only, are interpreted in triples $(X,\le,E)$. Here $E$ is an equivalence relation, whose classes we call \emph{worlds}, $\Box$ refers to $\le$, and $\forall$ refers to~$E$. We require that $x\mathrel Ey\le z$ implies $x\le u\mathrel Ez$ for some~$u$. By a \emph{frame} we mean a finite triple of this kind in which $\le$ is a partial order. The logic $\MGrz$ consists of all formulas that are valid in all frames, by the finite model property \cite{BezhanishviliKhan}, and it is a modal companion of $\MIPC$ \cite{EsakiaQuantifier}. Modal companions are understood to contain $\mathbf{MS4}$, the logic of all triples $(X,\le,E)$ in which $\le$ is reflexive and transitive. This logic is a modal companion of $\MIPC$, too \cite{FischerServi}.
+
+\subsection*{\texorpdfstring{$\MGrz$}{MGrz} is not maximal} Theorem~\ref{thm:monadic} follows from the following construction and the two lemmas below.
+
+A world $K$ of a frame $\mathfrak F$ is \emph{final} if $x\in K$ and $x\le y$ imply $y\in K$. For every final world $K$ with two different comparable points we add a new world $K'$. It contains a copy $m'$ of every maximal point $m$ of~$K$. The point $m'$ lies below itself and $m$ only, and it lies above all $x\notin K$ with $x\le m$. It is easy to check that this gives a frame. We call it~$\mathfrak F^+$.
+
+\begin{lemma}\label{lem:same}
+If the translation $\T(\varphi)$ of an intuitionistic formula is valid in $\mathfrak F^+$, then it is valid in~$\mathfrak F$.
+\end{lemma}
+
+\begin{proof}
+Let $f\colon\mathfrak F^+\to\mathfrak F$ send every copy to its original and all other points to themselves. Given a valuation on $\mathfrak F$, let a letter be true at a point $x$ of $\mathfrak F^+$ if it is true at~$f(x)$. By induction, $\T(\varphi)$ is true at $x$ if and only if it is true at~$f(x)$. The only step that needs a comment is $\exists x\,\varphi$ at a copy~$m'$. If $\T(\varphi)$ is true at some $k\in K$, then it is true at every maximal point $n\ge k$ of~$K$, because translated formulas stay true when we move up. So it is true at $n'\in K'$.
+\end{proof}
+
+Let $\mathfrak G$ be the frame with the points $0<1<2<3$ and the worlds $\{0\}$ and $\{1,2,3\}$. Let $J$ be the formula $\neg(a_0\wedge\Box\forall D)$, where the letters $a_0,\dots,a_3$ stand for the points of $\mathfrak G$ and $D$ is the conjunction of
+\begin{gather*}
+a_0\vee a_1\vee a_2\vee a_3,\qquad a_i\to\neg a_{i+1}\wedge\Diamond a_{i+1}\quad(i=0,1,2),\\
+a_1\vee a_2\vee a_3\to\exists a_1\wedge\Box\forall\neg a_0 .
+\end{gather*}
+Then $J$ is not valid in $\mathfrak G$: let $a_i$ be true at the point $i$ only. So $J\notin\MGrz$.
+
+\begin{lemma}\label{lem:J}
+$J$ is valid in $\mathfrak F^+$ for every frame $\mathfrak F$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $a_0\wedge\Box\forall D$ is true at a point $x$ of~$\mathfrak F^+$. Then $D$ is true at all points of all worlds that $x$ sees. We call these points \emph{visible}.
+
+First we show that no copy $m'$ is visible. Suppose that one is. Then so is~$m$. As $m$ sees only itself, $D$ implies that $a_0,a_1,a_2$ are false at~$m$. The points of $K'$ see only themselves and their originals, so $D$ implies that $a_0$ and $a_1$ are false at all points of~$K'$. But then $D$ at $m'$ implies that $a_1$ is true at some point of $K'$, a contradiction.
+
+So $x$ and all points above it belong to~$\mathfrak F$. By $D$ there is a $u\ge x$ where $a_1$ is true. Let $K$ be a final world of $\mathfrak F$ above~$u$. By $D$ the letter $a_0$ is false on~$K$, so $x\notin K$, and there is a $y\in K$ where $a_1$ is true. By $D$ it sees a different point where $a_2$ is true, and this point is also in~$K$. So $K$ contains two different comparable points, and it has a copy~$K'$. But $x$ lies below some maximal point $m$ of~$K$. So $x\le m'$, and $m'$ is visible, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monadic}]
+Let $M$ be the set of all formulas that are valid in all frames~$\mathfrak F^+$. It is closed under the rules and under substitution. It contains $\MGrz$, and also $J\notin\MGrz$. By Lemma~\ref{lem:same}, $M$ and $\MGrz$ contain the same translated formulas. So $M$ is a modal companion of $\MIPC$, too.
+\end{proof}
+
+\subsection*{Infinitely many maximal companions}
+Let $\mathfrak F$ be a frame and $k\ge1$. We replace every final world $K$ of $\mathfrak F$ by several worlds: one for each set $S\subseteq K$ that contains all maximal points of $K$ and at most $k$ other points. The new world for $S$ consists of copies of the points in~$S$. All other worlds remain as they are. A copy of $x$ sees a copy of $y$ if and only if $x\le y$ in~$\mathfrak F$. In particular, all copies of a point see each other. It is easy to check that this gives a triple $\mathfrak F_k$ as above, in which $\le$ is reflexive and transitive. Let $M_k$ be the set of all formulas that are valid in $\mathfrak F_k$ for all frames~$\mathfrak F$.
+
+\begin{lemma}\label{lem:mk}
+$M_k$ is a modal companion of $\MIPC$ for all $k\ge1$.
+\end{lemma}
+
+\begin{proof}
+$M_k$ contains $\mathbf{MS4}$, and hence the translations of all theorems of $\MIPC$. For the other direction we lift valuations from $\mathfrak F$ to $\mathfrak F_k$: a letter is true at a copy of $x$ if it is true at~$x$. By induction, $\T(\varphi)$ is true at a copy of $x$ if and only if it is true at~$x$. For quantifiers we use that every $x\in K$ belongs to some~$S$, because $k\ge1$, and that every $S$ contains a point above~$x$. So if $\T(\varphi)$ is not valid in $\mathfrak F$, then it is not valid in~$\mathfrak F_k$. It follows that $\varphi$ is a theorem of $\MIPC$ if $\T(\varphi)\in M_k$.
+\end{proof}
+
+For letters $p_0,\dots,p_n$ let $\chi_n$ be the conjunction of $\forall x\,\neg\neg p_nx$ and the formulas
+\[
+\forall x\,(p_{i+1}x\to p_ix)\quad\text{and}\quad\neg\forall x\,(p_ix\to p_{i+1}x)\qquad(i<n).
+\]
+Let $\tau_i=\Box p_i\wedge\neg\Box p_{i+1}$ and $A_n=\exists\tau_0\wedge\dots\wedge\exists\tau_{n-1}$. So $A_n$ says that all types $\tau_i$ occur in the same world.
+
+\begin{lemma}\label{lem:separate}
+If $k\ge n$, then $\T(\chi_n)\to\Box\Diamond A_n$ belongs to $M_k$. If $k<n$, then $\T(\chi_n)\to\neg\Box\Diamond A_n$ belongs to~$M_k$.
+\end{lemma}
+
+\begin{proof}
+Let $\T(\chi_n)$ be true at a point of $\mathfrak F_k$ under some valuation. Every point above it sees a copy of a maximal point of some final world $K$ of $\mathfrak F$. So we only have to look at the worlds that replace~$K$. All copies of a point satisfy the same formulas $\Box p_i$. So the types $\tau_i$ are properties of the points of~$K$. By the first part of $\chi_n$, no point has two types. As $\forall x\,\neg\neg p_nx$ is true, $\Box p_n$ is true at the maximal points of~$K$, and so they have none of the types. By the last part of $\chi_n$, each type $\tau_i$ occurs at some point $x_i$ of~$K$.
+
+If $k\ge n$, then one of the worlds that replace $K$ belongs to a set $S$ with $x_0,\dots,x_{n-1}\in S$. All types occur in this world, and it is seen from all copies of the maximal points of~$K$. If $k<n$, then none of the worlds that replace $K$ contains points of all $n$ types. So $\Diamond A_n$ is false at the copies of the maximal points of~$K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+We show that for $k<n$ no modal companion $M$ of $\MIPC$ contains both $M_k$ and~$M_n$. Otherwise $\neg\T(\chi_n)\in M$ by Lemma~\ref{lem:separate}, and so $\T(\neg\chi_n)=\Box\neg\T(\chi_n)\in M$. But $\neg\chi_n$ is not a theorem of $\MIPC$: consider the frame with one world and the points $0<1<\dots<n$, and let $p_i$ be true at the points $j\ge i$. Then $\T(\chi_n)$ is true.
+
+As every modal companion is contained in a maximal one, there is a maximal companion that contains $M_k$ for each $k\ge1$, and these companions are different.
+\end{proof}
+
 \section{What was verified by computer}\label{sec:checks}
 
 The following formal proofs and programs are available in the repository
 \begin{center}\url{https://github.com/shaolunzheng/qgrz-companion}.\end{center}
 
 \begin{itemize}
-\item \emph{Lean.} Theorems~\ref{thm:main}, \ref{thm:one} and~\ref{thm:bundles}, Corollary~\ref{cor:between}, Remark~\ref{rem:instance} and the incompleteness statement at the end of Section~\ref{sec:bundles} are formalized in Lean~4 without gaps. The logics are defined by Hilbert calculi. As a check of these definitions, the development also proves that $\T$ maps theorems of $\QInt$ to theorems of $\QSfour$, that $\QSfour$ proves neither $\T(\Theta)$ nor $\T(\Theta_1)$, that $\QGrz$ does not prove the translation of $P\vee\neg P$, and that $\QInt$ is sound for Kripke bundles.
+\item \emph{Lean.} Theorems~\ref{thm:main}--\ref{thm:chain} and Corollaries~\ref{cor:between} and~\ref{cor:part} are formalized in Lean~4 without gaps, and so are Remark~\ref{rem:instance} and the incompleteness statement at the end of Section~\ref{sec:bundles}. The logics are defined by Hilbert calculi. The completeness proof for $\QInt$ and the finite model property of $\Sfour$ are part of the formalization. In Section~\ref{sec:only} it uses maximal consistent sets in place of Kripke models of $\QSfour$.
+
+Theorems~\ref{thm:monadic} and~\ref{thm:many} are formalized for the logic of all finite partially ordered frames in place of $\MGrz$. We cite from the literature that this logic is $\MGrz$, and that $\MGrz$ is a modal companion of $\MIPC$. Everything else is formalized, including the fact that every modal companion is contained in a maximal one.
+
+As a check of the definitions, the development also proves that $\QSfour$ is a modal companion of $\QInt$, that it proves neither $\T(\Theta)$ nor $\T(\Theta_1)$, that $\QGrz$ does not prove the translation of $P\vee\neg P$, and that $\QInt$ is sound for Kripke bundles.
 \item \emph{Coq.} Theorems~\ref{thm:main} and~\ref{thm:one} are also proved in Coq, without any axioms. This proof is independent of the first one. It uses named variables and the usual side conditions on substitution, while the Lean proof uses de Bruijn indices.
 \item \emph{Explicit proofs.} A Python program writes out derivations of $\T(\Theta)$ and $\T(\Theta_1)$ in the Hilbert calculus for $\QGrz$ and checks every line.
-\item \emph{Finite tests.} Another program evaluates $\Theta$ and $\Theta_1$ in random finite Kripke bundles whose base is a partial order. In accordance with Theorem~\ref{thm:bundles} they are never refuted.
+\item \emph{Finite tests.} Another program evaluates $\Theta$ and $\Theta_1$ in random finite Kripke bundles whose base is a partial order. In accordance with Theorem~\ref{thm:bundles} they are never refuted. Two more programs test the constructions of Section~\ref{sec:monadic} on random small frames.
 \end{itemize}
 
-The remark on provability was only checked by hand. No program can check that the formal definitions express the notions of the literature. They were compared with those in~\cite{Rybakov}, but a specialist should confirm this.
+The remark on provability, and the statement about $\T(\Theta_1)$ in Remark~\ref{rem:mckinsey}, were only checked by hand. No program can check that the formal definitions express the notions of the literature. They were compared with those in~\cite{Rybakov}, but a specialist should confirm this.
 
 \section{Open questions}
 
@@ -298,7 +507,15 @@ Is there a formula without disjunction that is not provable in $\QInt$ and whose
 \end{question}
 
 \begin{question}
-Does $\QInt$ have a greatest modal companion? By Corollary~\ref{cor:between} such a logic cannot contain $\QGrz$. For the fragment with one individual variable there is none \cite[Theorem~5.10]{BezhanishviliCarai}. Bezhanishvili and Carai \cite[Remark~6.6]{BezhanishviliCarai} mention another candidate for a modal companion, the extension of $\QSfour$ by the axioms $\Box\forall x\,\Diamond\Box\varphi\to\Diamond\forall x\,\varphi$. It is incomparable with $\QGrz$, and our results say nothing about it.
+Does $\QInt$ have a greatest modal companion? By Theorem~\ref{thm:chain} it would contain all logics $\QLKur_n$, and by Corollary~\ref{cor:part} its propositional formulas would be the theorems of~$\Sfour$. For formulas with one variable there is no greatest modal companion \cite[Theorem~5.10]{BezhanishviliCarai}, but the proof uses $\MGrz$ and does not carry over.
+\end{question}
+
+\begin{question}
+Is the union of the logics $\QLKur_n$ a maximal modal companion of $\QInt$?
+\end{question}
+
+\begin{question}
+Is the number of maximal modal companions of $\MIPC$ countable? By Theorem~\ref{thm:many} it is infinite. This is what remains of the question of Bezhanishvili and Carai \cite[Remark~5.11]{BezhanishviliCarai}.
 \end{question}
 
 \begin{thebibliography}{99}
@@ -324,8 +541,14 @@ L.~Esakia, \emph{On the variety of Grzegorczyk algebras}, in: Studies in nonclas
 \bibitem{EsakiaQuantifier}
 L.~Esakia, \emph{Provability logic with quantifier modalities}, in: Intensional logics and the logical structure of theories (Telavi, 1985), Metsniereba, Tbilisi, 1988, pp.~4--9 (Russian).
 
+\bibitem{FischerServi}
+G. Fischer Servi, \emph{On modal logic with an intuitionistic base}, Studia Logica \textbf{36} (1977), 141--149.
+
 \bibitem{FlaggFriedman}
 R.~C. Flagg and H.~Friedman, \emph{Epistemic and intuitionistic formal systems}, Ann. Pure Appl. Logic \textbf{32} (1986), no.~1, 53--60.
+
+\bibitem{GSS}
+D.~M. Gabbay, V.~B. Shehtman and D.~P. Skvortsov, \emph{Quantification in nonclassical logic}, vol.~1, Studies in Logic and the Foundations of Mathematics 153, Elsevier, Amsterdam, 2009.
 
 \bibitem{Goedel}
 K.~G\"odel, \emph{Eine Interpretation des intuitionistischen Aussagenkalk\"uls}, Ergebnisse eines mathematischen Kolloquiums \textbf{4} (1933), 39--40.

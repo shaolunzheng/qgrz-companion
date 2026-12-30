@@ -206,6 +206,20 @@ theorem T_Theta_of_one_instance (hAx : Ax (grz (.or .bot A))) : MPrf Ax (T Theta
   exact .mp (h.intro.cut (.andR (a := .box (.neg X)) hyp) (by simp))
     (.andL (b := .box (.neg Y)) hyp)
 
+/-- McKinsey's axiom is enough: `QS4` with a single instance of it, for a sentence, proves the
+translation of `Θ`. -/
+theorem T_Theta_of_mck (hAx : Ax (mck A)) : MPrf Ax (T Theta) := by
+  have h1 : Der Ax [.box (.neg X), .box (.neg Y)] (.neg (.box A)) :=
+    .intro (always_A.cut (.nec (.orR (.unbox hyp))) fun _ hx => .tail _ hx)
+  have h2 : Der Ax [.box (.neg X), .box (.neg Y)] (.neg (.box (.neg A))) :=
+    .intro (never_A.cut (.nec (.orR (.unbox hyp))) fun _ hx => .tail _ hx)
+  have h : Der Ax [.box (.neg X), .box (.neg Y)] .bot :=
+    .mp (.mp (.thm (.extra hAx)) (.nec h2)) (.nec h1)
+  refine .nec (Der.closed (.intro ?_))
+  show Der Ax [.and (.box (.neg X)) (.box (.neg Y))] .bot
+  exact .mp (h.intro.cut (.andR (a := .box (.neg X)) hyp) (by simp))
+    (.andL (b := .box (.neg Y)) hyp)
+
 /-! ## The formula `Θ₁` -/
 
 /-- The translation of `¬¬P x`, where `x` is the variable `i`. -/

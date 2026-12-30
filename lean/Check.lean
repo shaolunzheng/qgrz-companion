@@ -12,6 +12,11 @@ open QGrzCompanion
 #check @not_modal_companion
 #check @corollary3
 #check @theorem4
+#check @theorem5
+#check @theorem6
+#check @theorem7
+#check @Monadic.theorem8
+#check @Monadic.theorem9
 #check @qint_incomplete
 
 #print axioms theorem1
@@ -19,6 +24,15 @@ open QGrzCompanion
 #print axioms not_modal_companion
 #print axioms corollary3
 #print axioms theorem4
+#print axioms theorem5
+#print axioms theorem6
+#print axioms theorem7
+#print axioms qlkurN_one
+#print axioms qlkurAll_companion
+#print axioms Monadic.theorem8
+#print axioms Monadic.incompatible
+#print axioms Monadic.theorem9
+#print axioms propositional_part
 #print axioms qint_incomplete
 #print axioms T_Theta_of_one_instance
 #print axioms T_Theta1_of_one_instance

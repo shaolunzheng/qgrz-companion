@@ -145,6 +145,12 @@ def QS4 : MFml → Prop := MPrf fun _ => False
 /-- Grzegorczyk's axiom `□(□(a → □a) → a) → a` for the formula `a`. -/
 def grz (a : MFml) : MFml := .imp (.box (.imp (.box (.imp a (.box a))) a)) a
 
+/-- McKinsey's axiom `□◇a → ◇□a` for the formula `a`, with `◇ = ¬□¬`. -/
+def mck (a : MFml) : MFml := .imp (.box (.neg (.box (.neg a)))) (.neg (.box (.neg (.box a))))
+
+/-- The predicate logic `QS4.1`: `QS4` with McKinsey's axiom for all formulas. -/
+def QS41 : MFml → Prop := MPrf fun b => ∃ a, b = mck a
+
 /-- The predicate Grzegorczyk logic: `QS4` with Grzegorczyk's axiom for all formulas. -/
 def QGrz : MFml → Prop := MPrf fun b => ∃ a, b = grz a
 

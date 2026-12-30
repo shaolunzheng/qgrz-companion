@@ -1,5 +1,6 @@
 import QGrzCompanion.Kripke
 import QGrzCompanion.Bundles
+import QGrzCompanion.Canonical
 
 /-!
 # Checks on the definitions
@@ -11,6 +12,7 @@ and `QGrz` of this development are not degenerate.
   Grzegorczyk's axiom is really needed.
 * `QGrz` is sound for frames without infinite strictly ascending chains. In particular it is
   consistent and does not prove the translation of `P ∨ ¬P`.
+* `QS4` does not prove the axiom of `QLKur`, so `QLKur` is a proper extension.
 * `QInt` is not sound for Kripke bundles if equal parameters may turn into different
   individuals. By `Bundle.valid_of_qint` it is sound if they have to stay equal.
 -/
@@ -94,6 +96,21 @@ theorem not_qs4_Theta : ¬ QS4 (T Theta) := fun h => not_validOn_chain (validOn_
 
 /-- `QS4` does not prove the translation of `Θ₁`. -/
 theorem not_qs4_Theta1 : ¬ QS4 (T Theta1) := fun h => not_validOn_comb (validOn_of_qs4 h comb)
+
+/-- `QS4` does not prove the axiom of `QLKur`. On the chain let `P k` be true from stage `k + 1`
+on. Then every individual gets `P` for ever, but at no stage all individuals have it. -/
+theorem not_qs4_lkur : ¬ QS4 (lkur (.atom 0 [0])) := by
+  intro h
+  let V : chain.Val := fun w _ xs => ∀ x, x ∈ xs → x < w
+  have H := sat_of_prf (F := chain) (V := V) (fun _ h => h.elim) h (0 : Nat) id
+  refine H ?_ ?_
+  · intro (n : Nat) _ d h'
+    refine h' (n + d + 1 : Nat) (show n ≤ n + d + 1 by omega) fun (m : Nat) (hm : n + d + 1 ≤ m) x hx => ?_
+    have : x = d := by simpa [cons] using hx
+    show x < m
+    omega
+  · intro (n : Nat) _ h'
+    exact Nat.lt_irrefl n (h' n n (by simp [cons]))
 
 /-! ## Noetherian frames -/
 

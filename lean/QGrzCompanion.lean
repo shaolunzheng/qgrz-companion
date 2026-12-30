@@ -3,5 +3,16 @@ import QGrzCompanion.Kripke
 import QGrzCompanion.Derivation
 import QGrzCompanion.Embedding
 import QGrzCompanion.Bundles
+import QGrzCompanion.Henkin
+import QGrzCompanion.Canonical
+import QGrzCompanion.Chain
+import QGrzCompanion.Theory
+import QGrzCompanion.Propositional
+import QGrzCompanion.TreeFormula
+import QGrzCompanion.TreeMap
+import QGrzCompanion.TreeModel
+import QGrzCompanion.Only
+import QGrzCompanion.Monadic
+import QGrzCompanion.Many
 import QGrzCompanion.Sanity
 import QGrzCompanion.Main

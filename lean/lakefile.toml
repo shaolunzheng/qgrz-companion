@@ -1,6 +1,6 @@
 name = "QGrzCompanion"
-version = "0.1.0"
-description = "The predicate Grzegorczyk logic QGrz is not a modal companion of intuitionistic predicate logic"
+version = "0.2.0"
+description = "Modal companions of intuitionistic predicate logic: QGrz is not one, S4 is the only propositional logic whose predicate version is one, and QLKur starts an infinite chain of them"
 keywords = ["math", "logic", "modal logic", "intuitionistic logic"]
 defaultTargets = ["QGrzCompanion"]
 
