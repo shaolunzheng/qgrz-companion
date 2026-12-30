@@ -50,13 +50,13 @@ The G\"odel translation embeds intuitionistic predicate logic $\QInt$ faithfully
 \[
 \neg\bigl(\neg\forall x\,(Px\to Qx)\wedge\neg\forall y\,(\forall x\,(Px\to Qx\vee Py)\to Py)\bigr),
 \]
-which is not provable in $\QInt$. In fact, $\Sfour$ is the only propositional modal logic whose predicate version is a modal companion of $\QInt$. On the other hand, $\QSfour$ has proper extensions that are modal companions of $\QInt$: one of them is the logic $\QLKur$ with the additional axiom $\Box\forall x\,\Diamond\Box\varphi\to\Diamond\forall x\,\varphi$, and it is the first member of an infinite ascending chain. For formulas with one variable we show that there are infinitely many maximal modal companions, and that the monadic Grzegorczyk logic is not one of them. This answers three questions from the literature, and a fourth one in part. The proofs are formalized in Lean, except for two known facts about the logics of formulas with one variable.
+which is not provable in $\QInt$. The disjunction is essential: for formulas without disjunction the translation into $\QGrz$ is faithful. We also study the modal companions of $\QInt$ in general. $\Sfour$ is the only propositional modal logic whose predicate version is one of them. But $\QSfour$ has proper extensions that are modal companions, among them the logic $\QLKur$ of Bezhanishvili and Carai. There are $2^{\aleph_0}$ maximal modal companions of $\QInt$, and there is no greatest one. For formulas with one variable there are infinitely many maximal modal companions, and the monadic Grzegorczyk logic is not one of them. Most of the proofs are formalized in Lean.
 \end{abstract}
 
 \maketitle
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
-\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task of solving an open problem from a given list, asked for checks of its novelty and of the proof, and then asked for stronger versions and for related open questions. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/qgrz-companion}.}}
+\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task of solving an open problem from a given list, asked for checks of its novelty and of the proof, and then asked for stronger versions and for solutions of the open questions that were left. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/qgrz-companion}.}}
 
 \section{Introduction}
 
@@ -105,7 +105,7 @@ Kripke bundles generalize Kripke frames. In a bundle an individual may turn into
 The formulas $\Theta$ and $\Theta_1$ are valid in every intuitionistic Kripke bundle whose base has no infinite strictly ascending chain of worlds.
 \end{theorem}
 
-Rybakov's formula for bundles contains a binary and three unary predicate letters, but neither $\vee$ nor~$\bot$. Ours contain only unary letters, but they use $\vee$ and~$\bot$.
+Rybakov's formula for bundles contains a binary and three unary predicate letters, but neither $\vee$ nor~$\bot$. Ours contain only unary letters, but they use $\vee$ and~$\bot$. In Theorems~\ref{thm:main} and~\ref{thm:one} the disjunction cannot be avoided, as Theorem~\ref{thm:noor} shows.
 
 \subsection*{Which logics are modal companions?}
 Let $\Lambda$ be a set of propositional modal formulas. We write $\mathbf Q\Lambda$ for the extension of $\QSfour$ by all substitution instances of formulas in~$\Lambda$. In the propositional case the modal companions of intuitionistic logic are the logics between $\Sfour$ and $\Grz$. The predicate case is very different.
@@ -134,7 +134,7 @@ So $\QLKur_1=\QLKur$. Some of the quantifiers may be vacuous, so $\QLKur_n\subse
 The logics $\QLKur_n$ and their union are modal companions of $\QInt$, and $\QLKur_n\ne\QLKur_{n+1}$ for all $n\ge1$.
 \end{theorem}
 
-The last two results are about formulas with one individual variable, that is, about the logics $\MIPC$ and $\MGrz$. Every modal companion of $\MIPC$ is contained in a maximal one, and there is no greatest one \cite{BezhanishviliCarai}. Bezhanishvili and Carai \cite[Remark~5.11]{BezhanishviliCarai} asked how many maximal ones there are, and whether $\MGrz$ is one of them. We answer the second question, and the first one in part.
+The next two results are about formulas with one individual variable, that is, about the logics $\MIPC$ and $\MGrz$. Every modal companion of $\MIPC$ is contained in a maximal one, and there is no greatest one \cite{BezhanishviliCarai}. Bezhanishvili and Carai \cite[Remark~5.11]{BezhanishviliCarai} asked how many maximal ones there are, and whether $\MGrz$ is one of them. We answer the second question, and the first one in part.
 
 \begin{theorem}\label{thm:monadic}
 $\MGrz$ is not a maximal modal companion of~$\MIPC$.
@@ -142,6 +142,26 @@ $\MGrz$ is not a maximal modal companion of~$\MIPC$.
 
 \begin{theorem}\label{thm:many}
 There are infinitely many maximal modal companions of~$\MIPC$.
+\end{theorem}
+
+\subsection*{Maximal companions of \texorpdfstring{$\QInt$}{QInt}}
+In the following two theorems, modal logics are understood to contain $\QSfour$ and to be closed under the rules and under substitution of formulas for predicate letters. By Zorn's lemma, every modal companion of $\QInt$ is contained in a maximal one.
+
+\begin{theorem}\label{thm:greatest}
+$\QInt$ has no greatest modal companion. The union of the logics $\QLKur_n$ is not a maximal one.
+\end{theorem}
+
+\begin{theorem}\label{thm:continuum}
+$\QInt$ has exactly $2^{\aleph_0}$ maximal modal companions.
+\end{theorem}
+
+In the propositional case Esakia's theorem says that $\Grz$ is the greatest modal companion. Naumov \cite{Naumov} claimed that this theorem does not extend to predicate logic, but his proof relies on the translation of Flagg and Friedman; see \cite{BezhanishviliCarai}. For our proof we show that a modal formula can define the set of natural numbers in a suitable model. So the modal companions of $\QInt$ can express statements of arithmetic, and different companions can give different answers.
+
+\subsection*{Formulas without disjunction}
+Our last result says that the formulas in Theorems~\ref{thm:main} and~\ref{thm:one} have to contain a disjunction.
+
+\begin{theorem}\label{thm:noor}
+If $\varphi$ is an intuitionistic formula without~$\vee$, then $\QGrz\vdash\T(\varphi)$ if and only if $\QInt\vdash\varphi$.
 \end{theorem}
 
 \subsection*{The idea}
@@ -406,6 +426,96 @@ It remains to show that the axioms \eqref{eq:lkurn} with $n$ quantifiers are tru
 To prove the claim, choose an element $p$ of $m$ that does not occur in~$a$, and a tuple $t\in D_w^{n+1}\setminus Q_w$. We remove $p$ from $D_v$, and we remove $t$ and all tuples with $p$ from~$Q_v$. As $p\notin D_w$, the result is a world~$v'$ with $w\le v'\le v$, and $a\in D_{v'}^n$. So there is a world $u'\ge v'$ at which $\Box\varphi(a)$ is true. We may assume that $p\notin D_{u'}$. Otherwise we exchange $p$ and some element of $U\setminus D_{u'}$. This exchange is an automorphism of the model, and it fixes $v'$, $a$ and the parameters of~$\varphi$. Now let $u=(D_{u'}\cup D_v,\,Q_{u'}\cup Q_v)$. The tuple $m$ does not belong to $Q_{u'}$, because $p\notin D_{u'}$, and it does not belong to $Q_v$, because $v$ is good. So $u$ is a good world. It lies above $v$ and above~$u'$, so $\Box\varphi(a)$ is true at~$u$.
 \end{proof}
 
+\section{Arithmetic}\label{sec:arithmetic}
+
+In this section we prove Theorems~\ref{thm:greatest} and~\ref{thm:continuum}. Let $\mathcal C$ be the frame of the canonical model of $\QInt$ from Section~\ref{sec:lkur}, with its domains. We use only two properties of $\mathcal C$. All domains are countable. And for every ascending chain $w_0\le w_1\le\cdots$ there is a world above all $w_n$ whose domain is the union of the domains of the~$w_n$.
+
+Let $M_{\mathcal C}$ be the set of all modal formulas that are true at all worlds of $\mathcal C$ for \emph{all} interpretations of the predicate letters. This is a modal logic. It is a modal companion of $\QInt$, because the canonical model refutes $\T(\varphi)$ if $\QInt\nvdash\varphi$. By the proof of Theorem~\ref{thm:chain} it contains all logics $\QLKur_n$.
+
+\subsection*{The sentences}
+Let $\alpha$ be the conjunction of the universal closures of the following formulas. The first group describes zero, the successor relation $S$ and the order~$L$.
+\begin{gather*}
+\exists x\,Zx,\qquad \exists y\,Sxy,\qquad Zx\vee\exists y\,Syx,\qquad \neg(Lxy\wedge Zy),\qquad Zx\wedge Syz\to Lxz,\\
+Lxy\wedge Sxx'\wedge Syy'\to Lx'y',\qquad Lx'y'\wedge Sxx'\wedge Syy'\to Lxy.
+\end{gather*}
+The second group describes addition $A$ and multiplication~$M$.
+\begin{gather*}
+Zx\wedge Zy\wedge Zz\to Axyz,\qquad Axyz\wedge Sxx'\wedge Szz'\to Ax'yz',\\
+Axyz\wedge Syy'\wedge Szz'\to Axy'z',\qquad \neg(Axyz\wedge Axyz'\wedge Lzz'),\\
+Zy\wedge Zz\to Mxyz,\qquad Mxyz\wedge Syy'\wedge Azxz'\to Mxy'z',\qquad \neg(Mxyz\wedge Mxyz'\wedge Lzz').
+\end{gather*}
+The third group is about individuals that get numbers. We read $Gyi$ as ``$y$ gets the number $i$'', and $Ck$ as ``the counter is at least~$k$''.
+\begin{gather*}
+Gyi\wedge Lki\to Ck,\qquad Gyi\wedge Gy'i'\wedge Lyy'\to Lii'\vee Li'i,\\
+Skk'\wedge(Ck\wedge\exists i\,Gyi\to Ck')\to Ck.
+\end{gather*}
+Let $\beta=\forall x\forall y\,(Zx\wedge Sxy\to Cy)$. So $\beta$ says that the counter is at least~$1$.
+
+\begin{lemma}\label{lem:start}
+$\QInt\nvdash\alpha\to\beta$.
+\end{lemma}
+
+\begin{proof}
+The worlds are the finite sequences of natural numbers, ordered by extension. The domain is~$\N$. The letters $Z,S,L,A,M$ have their usual meaning at all worlds. At a sequence $s$ of length~$l$, $Gyi$ is true if $i<l$ and $s_i=y$, and $Ck$ is true if $k\le l$. At the empty sequence $\beta$ is not forced. The last formula of $\alpha$ is forced: if $l<k$, then we extend $s$ by $k-l$ entries~$y$. At the resulting sequence $Ck$ and $\exists i\,Gyi$ are true, but $C(k+1)$ is not. The other formulas are clear.
+\end{proof}
+
+\subsection*{Numerals}
+Now consider a world $w$ of $\mathcal C$ and any interpretation of the letters. Suppose that $\T(\alpha)$ is true at $w$, and that $\T(\beta)$ is false at~$w$. We write $\bar Z,\bar S,\dots$ for the relations $\Box Z,\Box S,\dots$, which persist when we go up. A \emph{numeral} for~$0$ is an individual with the property~$\bar Z$, and a numeral for $n+1$ is an individual $y$ with $\bar Sxy$ for some numeral $x$ for~$n$.
+
+The following facts are proved by induction. There are numerals for all numbers. For numerals $x,y$ for $m,n$ we have $\bar Lxy$ if and only if $m<n$. So no individual is a numeral for two numbers. An individual $x$ that is not a numeral has infinitely many predecessors $\bar Sx_1x,\bar Sx_2x_1,\dots$, and it follows that $\bar Lyx$ for all numerals~$y$, and never $\bar Lxy$. On the numerals, $\bar A$ and $\bar M$ are the graphs of addition and multiplication. All this also holds at the worlds above~$w$, and an individual of $w$ that is not a numeral does not become one. Let
+\[
+N(x)=\neg\Diamond\forall y\,\exists i\,(\Box Lix\wedge\Box Gyi).
+\]
+
+\begin{lemma}\label{lem:numerals}
+Under these assumptions, $N(d)$ is true at $w$ if and only if $d$ is a numeral.
+\end{lemma}
+
+\begin{proof}
+Let $d$ be a numeral for~$n$. Suppose that at some world $v\ge w$ every individual $y$ has a number $i$ with $\bar Lid$ and $\bar Gyi$. These $i$ are numerals for numbers below~$n$. By the second formula of the third group, numerals $y$ for $0,1,\dots,n$ get different numbers. This is impossible.
+
+Now suppose that $d$ is not a numeral. As $\T(\beta)$ is false at $w$, there is a world $v_0\ge w$ with numerals $c_0,c_1$ for $0,1$ such that $\bar Sc_0c_1$ is true and $\bar Cc_1$ is false. Choose $c_2,c_3,\dots$ in the domain of $v_0$ with $\bar Sc_nc_{n+1}$. We build a chain $v_0\le v_1\le\cdots$ such that $\bar Cc_{n+1}$ is false at $v_n$, and choose an individual $y_n$ of $v_n$ in every step. By the last formula of $\alpha$ for $y_n$, $c_{n+1}$ and $c_{n+2}$ there is a world $v_{n+1}\ge v_n$ at which $\bar Cc_{n+1}$ is true and $\bar Gy_ni$ is true for some~$i$, but $\bar Cc_{n+2}$ is false. By the first formula of the third group, $\bar Lc_{n+2}i$ is false at~$v_{n+1}$. So $i$ is a numeral, and hence $\bar Lid$ is true.
+
+As all domains are countable, we can choose the $y_n$ in such a way that every individual of every $v_n$ is chosen at some step. Then $\forall y\,\exists i\,(\Box Lid\wedge\Box Gyi)$ is true at the limit of the chain. So $N(d)$ is false at~$w$.
+\end{proof}
+
+The second part of the proof uses only that certain formulas become true and stay true. This is why it works for all interpretations.
+
+\subsection*{Sentences of arithmetic}
+Let $\sigma$ be a sentence of arithmetic, written with relations for addition and multiplication. Let $\sigma^*$ be the modal formula that arises from $\sigma$ if we replace these relations by $\Box A$ and $\Box M$ and restrict all quantifiers to~$N$. We put
+\[
+\operatorname{enc}(\sigma)=\T(\alpha)\wedge\neg\T(\beta)\to\sigma^* .
+\]
+
+\begin{proposition}\label{prop:enc}
+\begin{enumerate}[label=(\roman*)]
+\item If $\sigma$ is true in $\N$, then $\operatorname{enc}(\sigma)\in M_{\mathcal C}$.
+\item No modal companion of $\QInt$ contains both $\operatorname{enc}(\sigma)$ and $\operatorname{enc}(\neg\sigma)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first part follows from Lemma~\ref{lem:numerals}. For the second part, a logic with both formulas proves $\T(\alpha)\to\T(\beta)$ and hence $\T(\alpha\to\beta)$. But $\QInt\nvdash\alpha\to\beta$ by Lemma~\ref{lem:start}.
+\end{proof}
+
+For a set $\Sigma$ of sentences let $\QSfour[\Sigma]$ be the smallest modal logic that contains $\operatorname{enc}(\sigma)$ for all $\sigma\in\Sigma$. We write $\QSfour[\sigma]$ for $\QSfour[\{\sigma\}]$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:greatest}]
+Suppose that $M$ is the greatest modal companion of $\QInt$. We claim that a sentence $\sigma$ is true in $\N$ if and only if $\QSfour[\sigma]$ is a modal companion of~$\QInt$. If $\sigma$ is true, then $\QSfour\subseteq\QSfour[\sigma]\subseteq M_{\mathcal C}$, so $\QSfour[\sigma]$ is a modal companion. If $\sigma$ is false, then $\QSfour[\neg\sigma]$ is a modal companion for the same reason, and so $\operatorname{enc}(\neg\sigma)\in M$. If $\QSfour[\sigma]$ were a modal companion, too, then $\operatorname{enc}(\sigma)\in M$, which contradicts Proposition~\ref{prop:enc}.
+
+By definition, $\QSfour[\sigma]$ is a modal companion of $\QInt$ if and only if for all $\varphi$, if $\QSfour[\sigma]\vdash\T(\varphi)$, then $\QInt\vdash\varphi$. As provability in a calculus is recursively enumerable, this is a condition on (the code of) $\sigma$ that can be expressed in arithmetic. So the set of true sentences would be definable in arithmetic. This contradicts Tarski's theorem.
+
+For the second statement let $K$ be the union of the logics $\QLKur_n$. Then $K\subseteq M_{\mathcal C}$. The set $K$ is recursively enumerable. But $M_{\mathcal C}$ is not, since $\operatorname{enc}(\sigma)\in M_{\mathcal C}$ if and only if $\sigma$ is true. So $K\ne M_{\mathcal C}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:continuum}]
+There are at most $2^{\aleph_0}$ sets of formulas. For the other direction let $\mathbf{ZC}$ be Zermelo's set theory with the axiom of choice, and let $\Pi$ be the set of all true $\Pi_1$ sentences of arithmetic. The theory $\mathbf{ZC}+\Pi$ is consistent, because $V_{\omega+\omega}$ is a model.
+
+\emph{Claim. Let $\Sigma$ be a set of arithmetical sentences that is consistent with $\mathbf{ZC}+\Pi$. Then $\QSfour[\Sigma]$ is a modal companion of~$\QInt$.} Suppose not. Then there are $\sigma_1,\dots,\sigma_n\in\Sigma$ and a formula $\varphi$ with $\QInt\nvdash\varphi$ and a derivation of $\T(\varphi)$ in $\QSfour[\{\sigma_1,\dots,\sigma_n\}]$. We argue in $\mathbf{ZC}+\Pi$. The derivation exists, because this is a true $\Sigma_1$ statement, and $\QInt\nvdash\varphi$ is one of the sentences in~$\Pi$. The proofs in this section can be carried out in $\mathbf{ZC}$ for the given finitely many formulas. If $\sigma_1,\dots,\sigma_n$ are true, then all formulas of the derivation belong to $M_{\mathcal C}$, and so $\QInt\vdash\varphi$, a contradiction. Hence $\mathbf{ZC}+\Pi$ proves $\neg(\sigma_1\wedge\dots\wedge\sigma_n)$. This contradicts the choice of~$\Sigma$.
+
+The set of axioms of $\mathbf{ZC}+\Pi$ is $\Sigma_2$, and the theory proves all true $\Sigma_2$ sentences. So Rosser's argument, relative to the halting problem, shows that no consistent extension of this theory by finitely many arithmetical sentences decides all arithmetical sentences. Therefore there is a binary tree of extensions, and we get $2^{\aleph_0}$ different complete sets $\Sigma$ of arithmetical sentences that are consistent with $\mathbf{ZC}+\Pi$. For each of them choose a maximal modal companion that contains $\QSfour[\Sigma]$. For two different complete sets there is a $\sigma$ such that one of them contains $\sigma$ and the other one $\neg\sigma$. So by Proposition~\ref{prop:enc} these maximal companions are different.
+\end{proof}
+
 \section{Formulas with one variable}\label{sec:monadic}
 
 Formulas with one individual variable, and with unary letters only, are interpreted in triples $(X,\le,E)$. Here $E$ is an equivalence relation, whose classes we call \emph{worlds}, $\Box$ refers to $\le$, and $\forall$ refers to~$E$. We require that $x\mathrel Ey\le z$ implies $x\le u\mathrel Ez$ for some~$u$. By a \emph{frame} we mean a finite triple of this kind in which $\le$ is a partial order. The logic $\MGrz$ consists of all formulas that are valid in all frames, by the finite model property \cite{BezhanishviliKhan}, and it is a modal companion of $\MIPC$ \cite{EsakiaQuantifier}. Modal companions are understood to contain $\mathbf{MS4}$, the logic of all triples $(X,\le,E)$ in which $\le$ is reflexive and transitive. This logic is a modal companion of $\MIPC$, too \cite{FischerServi}.
@@ -478,6 +588,46 @@ We show that for $k<n$ no modal companion $M$ of $\MIPC$ contains both $M_k$ and
 As every modal companion is contained in a maximal one, there is a maximal companion that contains $M_k$ for each $k\ge1$, and these companions are different.
 \end{proof}
 
+\section{Formulas without disjunction}\label{sec:noor}
+
+In this section we prove Theorem~\ref{thm:noor}. One direction is clear. For the other direction we build a Kripke model of $\QGrz$ from the canonical model of $\QInt$ in Section~\ref{sec:lkur}. We write its worlds as $w=(D_w,\Gamma_w)$, and its individuals belong to the set~$U$.
+
+A \emph{path} $\pi$ is a sequence of pairs $(w_n,u_n)$ with $w_0\le w_1\le w_2\le\cdots$ and $u_n\in U$. We write $w_n(\pi)$ for $w_n$. The elements $u_n$ are only labels. Something \emph{depends on the first entries up to $k$} if it does not change when a path is replaced by a path with the same entries up to the number~$k$.
+
+Now we define the new model~$\mathfrak N$. Its worlds are the nonempty sets $X$ of paths that depend on the first entries up to some~$k$. We put $X\le Y$ if $Y\subseteq X$. The individuals of $X$ are the functions $d$ from paths to $U$ for which there is a $k$ such that $d$ depends on the first entries up to $k$, and $d(\pi)\in D_{w_k(\pi)}$ for all $\pi\in X$. An atom $P(d_1,\dots,d_m)$ is true at $X$ if for all sufficiently large $k$ we have $P(d_1(\pi),\dots,d_m(\pi))\in\Gamma_{w_k(\pi)}$ for all $\pi\in X$.
+
+Let $\bar d$ be a tuple of individuals of~$X$. We say that $k$ is \emph{large} for $X$ and $\bar d$ if $X$ and $\bar d$ depend on the first entries up to $k$, and all elements of $\bar d(\pi)$ belong to $D_{w_k(\pi)}$ for all $\pi\in X$. We often use the following observation. Let $\pi\in X$, let $k$ be large, let $u\ge w_k(\pi)$ and $a\in U$. If we replace all entries of $\pi$ after the number $k$ by $(u,a)$, then we get another path in $X$ with the same values of~$\bar d$.
+
+\begin{lemma}\label{lem:paths}
+Let $\varphi$ be a formula without $\vee$, and let $k$ be large for $X$ and~$\bar d$. Then $\T(\varphi(\bar d))$ is true at $X$ if and only if $\varphi(\bar d(\pi))\in\Gamma_{w_k(\pi)}$ for all $\pi\in X$.
+\end{lemma}
+
+\begin{proof}
+We use induction on~$\varphi$. Atoms, $\bot$ and conjunctions are easy. Let $\varphi=\psi\to\chi$, and suppose that $\varphi(\bar d(\pi))\notin\Gamma_{w_k(\pi)}$ for some $\pi\in X$. Then there is a world $u\ge w_k(\pi)$ whose theory contains $\psi(\bar d(\pi))$, but not $\chi(\bar d(\pi))$. Let $Y$ be the set of all paths in $X$ that agree with $\pi$ up to the number $k$ and have the world $u$ at the number $k+1$. By the induction hypothesis, $\T(\psi(\bar d))$ is true and $\T(\chi(\bar d))$ is false at~$Y$. The case of $\forall$ is similar, with a constant function as the new individual. The other directions for $\to$ and $\forall$ are clear.
+
+Let $\varphi=\exists x\,\psi(x)$, and suppose that $\varphi(\bar d(\pi))\in\Gamma_{w_k(\pi)}$ for all $\pi\in X$. For every $\pi\in X$ we choose $e(\pi)\in D_{w_k(\pi)}$ with $\psi(e(\pi),\bar d(\pi))\in\Gamma_{w_k(\pi)}$. We do this in such a way that $e(\pi)$ depends only on $w_k(\pi)$ and $\bar d(\pi)$. Then $e$ is an individual of $X$, and $\T(\psi(e,\bar d))$ is true at $X$ by the induction hypothesis. The other direction is clear.
+\end{proof}
+
+There is no such lemma for disjunctions, because $\psi$ can hold on some paths of $X$ and $\chi$ on the others.
+
+\begin{lemma}\label{lem:finite}
+Let $\varphi(\bar x)$ be a modal formula. There are finitely many sets $E_1,\dots,E_n$ of pairs $(u,\bar a)$, where $u$ is a world of the canonical model and $\bar a$ a tuple of elements of $D_u$, with the following property. We say that $E_i$ \emph{occurs} at $(X,\bar d)$ if $(u,\bar d(\pi))\in E_i$ for some $\pi\in X$ and some $u\ge w_k(\pi)$, where $k$ is large. Then the truth value of $\varphi(\bar d)$ at $X$ depends only on the question which of the sets $E_i$ occur at $(X,\bar d)$.
+\end{lemma}
+
+\begin{proof}
+By our observation it does not matter which large $k$ we take. We use induction on~$\varphi$. For an atom we take the single set of all $(u,\bar a)$ with $\varphi(\bar a)\notin\Gamma_u$. For Boolean combinations we take the sets of both parts together. It remains to consider $\Box\varphi$ and $\exists x\,\varphi$. Let $E_1,\dots,E_n$ belong to~$\varphi$. We write $O(u,\bar a)$ for the set of all $i$ such that $(v,\bar a)\in E_i$ for some $v\ge u$. So $E_i$ occurs at $(X,\bar d)$ if and only if $i\in O(w_k(\pi),\bar d(\pi))$ for some $\pi\in X$.
+
+For $\Box\varphi$ we take the sets $\{(u,\bar a):O(u,\bar a)=I\}$ for all $I\subseteq\{1,\dots,n\}$. Suppose that the same of these sets occur at $(X,\bar d)$ and at $(X',\bar d')$, and that $\varphi(\bar d')$ is false at some $Y'\subseteq X'$. Let $k'$ be large for $Y'$ and $\bar d'$, and let $\mathcal I$ be the set of all $O(w_{k'}(\pi'),\bar d'(\pi'))$ with $\pi'\in Y'$. Let $k$ be large for $X$ and $\bar d$, and let $Y$ be the set of all $\pi\in X$ with $O(w_{k+1}(\pi),\bar d(\pi))\in\mathcal I$. By our assumption and the observation, every member of $\mathcal I$ has this form. So the same sets $E_i$ occur at $(Y,\bar d)$ and at $(Y',\bar d')$, and $\varphi(\bar d)$ is false at~$Y$.
+
+For $\exists x\,\varphi$ we assign to $(u,\bar a)$ the family $\{O(u,b,\bar a):b\in D_u\}$. We take the sets of all $(u,\bar a)$ with a given family. Suppose that the same of these sets occur at $(X,\bar d)$ and at $(X',\bar d')$, and that $\varphi(e',\bar d')$ is true at $X'$ for some~$e'$. Let $k'$ be large for $X'$, $e'$ and $\bar d'$, and let $\mathcal I$ be the set of all $O(w_{k'}(\pi'),e'(\pi'),\bar d'(\pi'))$ with $\pi'\in X'$. Let $k$ be large for $X$ and~$\bar d$. By the assumption and the observation, for every $\pi\in X$ there is a $b\in D_{w_{k+1}(\pi)}$ with $O(w_{k+1}(\pi),b,\bar d(\pi))\in\mathcal I$. If the label $u_{k+1}$ of $\pi$ has this property, then let $e(\pi)$ be this label. Otherwise choose some $e(\pi)$ with this property, depending only on $w_{k+1}(\pi)$ and $\bar d(\pi)$. Because of the labels, every member of $\mathcal I$ has the form $O(w_{k+1}(\pi),e(\pi),\bar d(\pi))$. So the same sets $E_i$ occur at $(X,e,\bar d)$ and at $(X',e',\bar d')$, and $\varphi(e,\bar d)$ is true at~$X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noor}]
+First we show that Grzegorczyk's axiom \eqref{eq:grz} is true in $\mathfrak N$ for all formulas $\varphi(\bar d)$. If $Y\subseteq X$, then the sets that occur at $(Y,\bar d)$ also occur at $(X,\bar d)$. Let $\varphi(\bar d)$ be false at~$X$. Choose $Y\subseteq X$ such that $\varphi(\bar d)$ is false at $Y$, and such that as few sets $E_i$ as possible occur at~$(Y,\bar d)$. We claim that $\Box(\varphi(\bar d)\to\Box\varphi(\bar d))$ is true at~$Y$. Otherwise there are $Z'\subseteq Z\subseteq Y$ such that $\varphi(\bar d)$ is true at $Z$ and false at~$Z'$. By the choice of $Y$ the same sets occur at $Z'$ and at~$Y$, and hence also at~$Z$. This contradicts Lemma~\ref{lem:finite}. So $\Box(\Box(\varphi(\bar d)\to\Box\varphi(\bar d))\to\varphi(\bar d))$ is false at~$X$.
+
+Hence $\mathfrak N$ is a model of $\QGrz$. Let $\varphi$ be a sentence without $\vee$ and $\QInt\nvdash\varphi$. Then $\varphi\notin\Gamma_w$ for some world $w$ of the canonical model. Let $X$ be the set of all paths with $w_0=w$. By Lemma~\ref{lem:paths}, $\T(\varphi)$ is false at~$X$. So $\QGrz\nvdash\T(\varphi)$.
+\end{proof}
+
 \section{What was verified by computer}\label{sec:checks}
 
 The following formal proofs and programs are available in the repository
@@ -488,30 +638,24 @@ The following formal proofs and programs are available in the repository
 
 Theorems~\ref{thm:monadic} and~\ref{thm:many} are formalized for the logic of all finite partially ordered frames in place of $\MGrz$. We cite from the literature that this logic is $\MGrz$, and that $\MGrz$ is a modal companion of $\MIPC$. Everything else is formalized, including the fact that every modal companion is contained in a maximal one.
 
+Theorem~\ref{thm:noor} is formalized without gaps. For Theorem~\ref{thm:greatest}, Proposition~\ref{prop:enc} is formalized, and so is the following consequence: if $\QInt$ has a greatest modal companion, then a sentence $\sigma$ of arithmetic is true if and only if $\QSfour[\sigma]$ is a modal companion of $\QInt$. The rest of the proof of Theorem~\ref{thm:greatest}, which uses Tarski's theorem, and the proof of Theorem~\ref{thm:continuum} were only checked by hand.
+
 As a check of the definitions, the development also proves that $\QSfour$ is a modal companion of $\QInt$, that it proves neither $\T(\Theta)$ nor $\T(\Theta_1)$, that $\QGrz$ does not prove the translation of $P\vee\neg P$, and that $\QInt$ is sound for Kripke bundles.
 \item \emph{Coq.} Theorems~\ref{thm:main} and~\ref{thm:one} are also proved in Coq, without any axioms. This proof is independent of the first one. It uses named variables and the usual side conditions on substitution, while the Lean proof uses de Bruijn indices.
 \item \emph{Explicit proofs.} A Python program writes out derivations of $\T(\Theta)$ and $\T(\Theta_1)$ in the Hilbert calculus for $\QGrz$ and checks every line.
 \item \emph{Finite tests.} Another program evaluates $\Theta$ and $\Theta_1$ in random finite Kripke bundles whose base is a partial order. In accordance with Theorem~\ref{thm:bundles} they are never refuted. Two more programs test the constructions of Section~\ref{sec:monadic} on random small frames.
 \end{itemize}
 
-The remark on provability, and the statement about $\T(\Theta_1)$ in Remark~\ref{rem:mckinsey}, were only checked by hand. No program can check that the formal definitions express the notions of the literature. They were compared with those in~\cite{Rybakov}, but a specialist should confirm this.
+The remark on provability, and the statement about $\T(\Theta_1)$ in Remark~\ref{rem:mckinsey}, were also only checked by hand. No program can check that the formal definitions express the notions of the literature. They were compared with those in~\cite{Rybakov}, but a specialist should confirm this.
 
 \section{Open questions}
 
 \begin{question}
-Can one axiomatize the set $F$ of all intuitionistic formulas $\varphi$ with $\QGrz\vdash\T(\varphi)$ in a natural way? By Theorem~\ref{thm:main} it is larger than $\QInt$. It is contained in the logic of all Noetherian Kripke frames, and by \cite{Rybakov} it is smaller than this logic.
+Can one axiomatize the set $F$ of all intuitionistic formulas $\varphi$ with $\QGrz\vdash\T(\varphi)$ in a natural way? By Theorem~\ref{thm:main} it is larger than $\QInt$, but by Theorem~\ref{thm:noor} it contains the same formulas without disjunction. It is contained in the logic of all Noetherian Kripke frames, and by \cite{Rybakov} it is smaller than this logic.
 \end{question}
 
 \begin{question}
-Is there a formula without disjunction that is not provable in $\QInt$ and whose translation is provable in $\QGrz$? The formulas in \cite{Rybakov} do not contain disjunctions, but their translations are not provable in $\QGrz$.
-\end{question}
-
-\begin{question}
-Does $\QInt$ have a greatest modal companion? By Theorem~\ref{thm:chain} it would contain all logics $\QLKur_n$, and by Corollary~\ref{cor:part} its propositional formulas would be the theorems of~$\Sfour$. For formulas with one variable there is no greatest modal companion \cite[Theorem~5.10]{BezhanishviliCarai}, but the proof uses $\MGrz$ and does not carry over.
-\end{question}
-
-\begin{question}
-Is the union of the logics $\QLKur_n$ a maximal modal companion of $\QInt$?
+Is there a maximal modal companion of $\QInt$ that is recursively enumerable?
 \end{question}
 
 \begin{question}

@@ -12,6 +12,8 @@ import QGrzCompanion.TreeFormula
 import QGrzCompanion.TreeMap
 import QGrzCompanion.TreeModel
 import QGrzCompanion.Only
+import QGrzCompanion.Arithmetic
+import QGrzCompanion.NoOr
 import QGrzCompanion.Monadic
 import QGrzCompanion.Many
 import QGrzCompanion.Sanity

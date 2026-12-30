@@ -4,6 +4,8 @@ import QGrzCompanion.Embedding
 import QGrzCompanion.Bundles
 import QGrzCompanion.Only
 import QGrzCompanion.Chain
+import QGrzCompanion.Arithmetic
+import QGrzCompanion.NoOr
 import QGrzCompanion.Sanity
 import QGrzCompanion.Monadic
 
@@ -28,6 +30,12 @@ Further results are in other files:
   not a maximal modal companion.
 * Theorem 9, `Monadic.theorem9` in `Many.lean`: for formulas with one variable, there are
   infinitely many maximal modal companions.
+* Theorem 10, `true_iff_companion` and `fl_enc_iff` in `Arithmetic.lean`: `QInt` has no greatest
+  modal companion. The last step, an application of Tarski's theorem, is not formalized.
+* Theorem 12, `NoOr.no_or` in `NoOr.lean`: for formulas without disjunction the translation
+  into `QGrz` is faithful.
+
+Theorem 11 of the paper is not formalized.
 -/
 
 namespace QGrzCompanion
@@ -112,5 +120,15 @@ theorem theorem7 (n : Nat) : IsModalCompanion (QLKurN n) QInt ∧
 /-- The logic `QLKur` is contained in `QLKurN 1`. So it is not a maximal modal companion. -/
 theorem qlkurN_one {a : MFml} (h : QLKur a) : QLKurN 1 a :=
   h.mono fun _ ⟨b, e⟩ => ⟨1, b, Nat.le_refl 1, e⟩
+
+/-- **Theorem 10, the formalized part.** Suppose that `QInt` has a greatest modal companion. Then a
+sentence of arithmetic is true if and only if `QS4` with the axiom `enc a` is a modal companion of
+`QInt`. The second condition can be expressed in arithmetic, since the theorems of `QInt` and of
+`Gen a.enc` are given by calculi. This contradicts Tarski's theorem. -/
+theorem theorem10 {G : MFml → Prop} (hG : Greatest G) {a : AFml} (ha : a.Sentence) :
+    a.True ↔ IsModalCompanion (Gen a.enc) QInt := true_iff_companion hG ha
+
+/-- **Theorem 12.** For formulas without disjunction the translation into `QGrz` is faithful. -/
+theorem theorem12 {a : IFml} (ha : NoOr.OrFree a) : QGrz (T a) ↔ QInt a := NoOr.no_or ha
 
 end QGrzCompanion

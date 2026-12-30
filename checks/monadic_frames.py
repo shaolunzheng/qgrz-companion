@@ -1,4 +1,4 @@
-"""The two constructions of Section 8 of the paper, on random finite frames.
+"""The two constructions of Section 9 of the paper, on random finite frames.
 
 A frame consists of points 0, ..., n-1, a partial order and a partition into worlds, such that
 x E y <= z implies x <= u E z for some u.
@@ -13,7 +13,7 @@ Second construction (Theorem 9): final worlds are replaced by worlds with at mos
 are not maximal. The program checks that
   * the new structure satisfies the frame condition,
   * translated formulas keep their truth values,
-  * the formulas of Lemma 8.4 that belong to M_k are true, and that the other ones can fail.
+  * the formulas of Lemma 9.4 that belong to M_k are true, and that the other ones can fail.
 
 Run with: python3 monadic_frames.py   (Python 3, no packages needed, less than a minute)
 """
@@ -255,7 +255,7 @@ def test_theorem9(rounds):
             other[case] += not all(imp(chi, neg(often) if k >= n else often))
     assert min(count.values()) > 0 and other == count
     print(f"Theorem 9: {rounds} frames, and models in which chi_n is true: "
-          f"{count['k>=n']} with k >= n, {count['k<n']} with k < n. Lemma 8.4 holds in all of them.")
+          f"{count['k>=n']} with k >= n, {count['k<n']} with k < n. Lemma 9.4 holds in all of them.")
 
 
 test_theorem8(6000)

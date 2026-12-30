@@ -17,6 +17,9 @@ open QGrzCompanion
 #check @theorem7
 #check @Monadic.theorem8
 #check @Monadic.theorem9
+#check @theorem10
+#check @fl_enc_iff
+#check @theorem12
 #check @qint_incomplete
 
 #print axioms theorem1
@@ -32,6 +35,11 @@ open QGrzCompanion
 #print axioms Monadic.theorem8
 #print axioms Monadic.incompatible
 #print axioms Monadic.theorem9
+#print axioms theorem10
+#print axioms fl_enc_iff
+#print axioms qlkurAll_sub_fl
+#print axioms enc_incompatible
+#print axioms theorem12
 #print axioms propositional_part
 #print axioms qint_incomplete
 #print axioms T_Theta_of_one_instance
